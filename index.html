@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सुन्दरकाण्ड, हनुमान चालीसा व बजरंग बाण — 3D Digital Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #140705;
+      --bg-mid: #280c08;
+      --saffron: #ff9933;
+      --gold: #f4c452;
+      --gold-bright: #ffe699;
+      --crimson: #7a1414;
+      --paper: #fcf5e3;
+      --ink: #2c130b;
+      --ink-muted: #6b3d26;
+      --shadow-heavy: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 153, 51, 0.16), transparent 48%),
+        radial-gradient(circle at 20% 85%, rgba(168, 36, 22, 0.25), transparent 55%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #120605 100%);
+      color: var(--paper);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(244, 196, 82, 0.18) 1px, transparent 1px);
+      background-size: 38px 38px;
+      opacity: 0.25;
+      z-index: 0;
+    }
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 12px 36px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    header.book-header {
+      text-align: center;
+      width: 100%;
+      border-bottom: 1px solid rgba(244, 196, 82, 0.35);
+      padding-bottom: 10px;
+    }
+    .invocation {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--gold-bright);
+      font-size: clamp(0.9rem, 2.4vw, 1.15rem);
+      margin-bottom: 4px;
+    }
+    h1.book-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(1.28rem, 3.6vw, 2.15rem);
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 2px 16px rgba(255, 153, 51, 0.35);
+    }
+    .subtitle {
+      font-size: clamp(0.88rem, 1.9vw, 1.03rem);
+      color: rgba(252, 245, 227, 0.86);
+      margin-top: 3px;
+    }
+    .scripture-tabs, .batch-tabs, .toolbar, .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+    }
+    .scripture-tab {
+      background: rgba(35, 10, 7, 0.86);
+      color: var(--gold-bright);
+      border: 1.5px solid rgba(244, 196, 82, 0.55);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Noto Sans Devanagari', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .scripture-tab.active {
+      background: linear-gradient(180deg, var(--saffron), #c85a17);
+      color: #1c0904;
+      border-color: var(--gold-bright);
+    }
+    .batch-tab {
+      background: rgba(35, 10, 7, 0.78);
+      color: var(--gold-bright);
+      border: 1px solid rgba(244, 196, 82, 0.42);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .batch-tab.active {
+      background: linear-gradient(180deg, var(--crimson), #4b0d0d);
+      border-color: var(--gold-bright);
+      color: #fff3c4;
+    }
+    .audio-bar {
+      background: rgba(35, 10, 7, 0.82);
+      border: 1px solid rgba(244, 196, 82, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      max-width: 1020px;
+    }
+    .audio-label {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .btn {
+      background: linear-gradient(180deg, rgba(244, 196, 82, 0.22), rgba(122, 20, 20, 0.58));
+      color: var(--gold-bright);
+      border: 1px solid rgba(244, 196, 82, 0.55);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.active {
+      background: linear-gradient(180deg, var(--saffron), #c85a17);
+      color: #1c0904;
+      border-color: var(--gold-bright);
+    }
+    .chapter-jump, .select-pill {
+      background: #230a07;
+      color: var(--gold-bright);
+      border: 1px solid rgba(244, 196, 82, 0.55);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: 'Noto Sans Devanagari', 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      max-width: 100%;
+    }
+    .stage {
+      width: 100%;
+      perspective: 2200px;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+    }
+    .book-cover-frame {
+      position: relative;
+      width: min(1020px, 100%);
+      min-height: 560px;
+      background: linear-gradient(135deg, #4b0d0d, #260707 52%, #4b0d0d);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-heavy), inset 0 0 0 2px rgba(255, 153, 51, 0.45);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-cover-frame.flipping-next { transform: rotateY(-6deg) scale(0.99); }
+    .book-cover-frame.flipping-prev { transform: rotateY(6deg) scale(0.99); }
+    .book-spine {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 50%;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(244, 196, 82, 0.45), rgba(0, 0, 0, 0.65));
+      border-radius: 4px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .page {
+      position: relative;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.65), transparent 55%),
+        linear-gradient(180deg, var(--paper) 0%, #f5e7c6 100%);
+      color: var(--ink);
+      padding: 20px 22px 32px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      max-height: 75vh;
+    }
+    .page.left { border-radius: 10px 3px 3px 10px; padding-right: 28px; }
+    .page.right { border-radius: 3px 10px 10px 3px; padding-left: 28px; }
+    .page-border {
+      border: 1.5px solid rgba(156, 88, 24, 0.45);
+      border-radius: 6px;
+      padding: 15px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .page-tag {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      text-align: center;
+      border-bottom: 1px solid rgba(156, 88, 24, 0.3);
+      padding-bottom: 5px;
+    }
+    .page-heading {
+      font-family: 'Noto Sans Devanagari', 'Cinzel Decorative', serif;
+      font-size: clamp(1.06rem, 2.1vw, 1.38rem);
+      font-weight: 700;
+      color: var(--crimson);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .art-wrap { display: flex; justify-content: center; margin: 2px 0; }
+    .verse-block {
+      background: rgba(255, 250, 236, 0.82);
+      border-left: 3px solid var(--saffron);
+      border-radius: 0 6px 6px 0;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .verse-block.doha-block {
+      border-left-color: var(--crimson);
+      background: rgba(255, 238, 204, 0.76);
+    }
+    .verse-type {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      text-transform: uppercase;
+    }
+    .devanagari {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(0.98rem, 1.7vw, 1.14rem);
+      font-weight: 700;
+      color: #5b1111;
+      line-height: 1.78;
+    }
+    .word {
+      display: inline;
+      padding: 1px 3px;
+      border-radius: 4px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .word.active-word {
+      background: #ffcf56;
+      color: #2b0904;
+      box-shadow: 0 0 0 1.5px rgba(122, 20, 20, 0.45);
+    }
+    .hindi-meaning {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 0.92rem;
+      color: #3d1c0e;
+      line-height: 1.58;
+      background: rgba(255, 153, 51, 0.1);
+      padding: 6px 8px;
+      border-radius: 5px;
+      border-left: 2px solid var(--crimson);
+    }
+    .meaning { font-size: 0.94rem; color: var(--ink); line-height: 1.46; }
+    .meaning-label { font-weight: 700; color: var(--crimson); margin-right: 4px; }
+    .prose-note { font-size: 0.97rem; line-height: 1.56; color: var(--ink); }
+    .prose-hindi {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #461c0f;
+      background: rgba(255, 153, 51, 0.1);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--crimson);
+    }
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(156, 88, 24, 0.25);
+      padding-top: 6px;
+      margin-top: auto;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .page-indicator {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+      min-width: 190px;
+      text-align: center;
+    }
+    .progress-track {
+      width: min(680px, 92%);
+      height: 6px;
+      background: rgba(244, 196, 82, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--saffron), var(--gold-bright));
+      transition: width 0.35s ease;
+    }
+    .audio-status { font-size: 0.86rem; color: rgba(255, 230, 153, 0.92); text-align: center; }
+    footer.credit {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .single-mode .book-cover-frame { grid-template-columns: 1fr; max-width: 620px; }
+    .single-mode .book-spine, .single-mode .page.left { display: none; }
+    .single-mode .page.right { border-radius: 10px; padding: 16px; }
+    @media (max-width: 820px) {
+      .book-cover-frame { grid-template-columns: 1fr; min-height: auto; padding: 10px; }
+      .book-spine { display: none; }
+      .page.left, .page.right {
+        border-radius: 10px;
+        padding: 12px;
+        max-height: none;
+        min-height: 340px;
+      }
+      .page.left { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="book-header">
+      <div class="invocation">॥ श्रीसीतारामचन्द्राभ्यां नमः ॥ श्रीहनुमते नमः ॥</div>
+      <h1 class="book-title">श्रीरामचरितमानस — 3D ग्रन्थ संग्रह</h1>
+      <p class="subtitle">सुन्दरकाण्ड (दोहे 1–60) &bull; हनुमान चालीसा &bull; बजरंग बाण &bull; सिंक्रनाइज्ड वर्ड-हाइलाइट ऑडियो</p>
+    </header>
+
+    <div class="scripture-tabs" role="tablist" aria-label="ग्रन्थ चुनें">
+      <button class="scripture-tab active" data-book="sundar" type="button">सुन्दरकाण्ड (1–60)</button>
+      <button class="scripture-tab" data-book="chalisa" type="button">हनुमान चालीसा</button>
+      <button class="scripture-tab" data-book="bajrang" type="button">बजरंग बाण</button>
+    </div>
+
+    <div class="batch-tabs" id="batchTabs" role="tablist" aria-label="भाग 1 से 6"></div>
+
+    <div class="toolbar" role="toolbar" aria-label="पुस्तक नियंत्रण">
+      <select class="chapter-jump" id="spreadSelect" aria-label="अध्याय/दोहा चुनें"></select>
+      <button class="btn" id="viewModeBtn" type="button">View: Spread</button>
+      <button class="btn active" id="autoAdvanceBtn" type="button">Auto-Advance: On</button>
+      <button class="btn" id="chantBtn" type="button">Drone: Off</button>
+      <button class="btn" id="printBtn" type="button">Print</button>
+    </div>
+
+    <div class="audio-bar" role="region" aria-label="ऑडियो नियंत्रण">
+      <span class="audio-label">ऑडियो:</span>
+      <select class="select-pill" id="audioLangSelect" aria-label="भाषा चुनें">
+        <option value="hi-IN">हिन्दी (पाठ + अर्थ)</option>
+        <option value="sa-IN">संस्कृतम् (केवल पाठ)</option>
+        <option value="en-IN">English (Indian)</option>
+        <option value="en-US">English (US)</option>
+      </select>
+      <select class="select-pill" id="audioRateSelect" aria-label="गति चुनें">
+        <option value="0.75">0.75x धीमा</option>
+        <option value="0.95" selected>0.95x सामान्य</option>
+        <option value="1.1">1.1x तेज़</option>
+        <option value="1.25">1.25x द्रुत</option>
+        <option value="1.5">1.50x अति-द्रुत</option>
+      </select>
+      <button class="btn" id="readPageBtn" type="button">&#9654; शुरू करें</button>
+      <button class="btn" id="pauseAudioBtn" type="button" disabled>&#10074;&#10074; Pause</button>
+      <button class="btn" id="stopAudioBtn" type="button" disabled>&#9632; Stop</button>
+      <span class="audio-status" id="audioStatus">तैयार</span>
+    </div>
+
+    <main class="stage">
+      <div class="book-cover-frame" id="bookFrame">
+        <div class="book-spine" aria-hidden="true"></div>
+        <section class="page left" id="leftPage" aria-label="बायाँ पृष्ठ"></section>
+        <section class="page right" id="rightPage" aria-label="दायाँ पृष्ठ"></section>
+      </div>
+    </main>
+
+    <div class="nav-row">
+      <button class="btn" id="prevBtn" type="button">&larr; पिछला</button>
+      <div class="page-indicator" id="pageIndicator">पृष्ठ 1</div>
+      <button class="btn" id="nextBtn" type="button">अगला &rarr;</button>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <footer class="credit">Created by Anuj Sharma</footer>
+  </div>
+
+  <script>
+    const ART = {
+      lotus: `<svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" stroke="#9c5818" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M60 20 C72 40 76 58 60 80 C44 58 48 40 60 20Z" fill="#ff9933" stroke="#7a1414" stroke-width="1.5"/><path d="M36 42 C50 48 60 64 56 82 C38 74 30 58 36 42Z" fill="#f4c452" stroke="#7a1414" stroke-width="1.4"/><path d="M84 42 C70 48 60 64 64 82 C82 74 90 58 84 42Z" fill="#f4c452" stroke="#7a1414" stroke-width="1.4"/><circle cx="60" cy="84" r="9" fill="#7a1414" stroke="#ffe699" stroke-width="2"/></svg>`,
+      ocean: `<svg width="110" height="84" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="132" height="92" rx="10" fill="rgba(255,153,51,0.12)" stroke="#9c5818" stroke-width="1.5"/><circle cx="104" cy="28" r="14" fill="#f4c452"/><path d="M8 70 Q28 56 48 70 T88 70 T132 70" stroke="#1e5f74" stroke-width="3" fill="none"/><path d="M8 82 Q28 68 48 82 T88 82 T132 82" stroke="#1e5f74" stroke-width="2.5" fill="none"/><path d="M26 58 Q62 12 96 42" stroke="#7a1414" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/><circle cx="96" cy="42" r="5" fill="#7a1414"/></svg>`,
+      mountain: `<svg width="110" height="84" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="132" height="92" rx="10" fill="rgba(244,196,82,0.12)" stroke="#9c5818" stroke-width="1.5"/><polygon points="18,84 56,24 94,84" fill="#b86b2a" stroke="#5b1111" stroke-width="1.6"/><polygon points="58,84 96,34 126,84" fill="#d48c3e" stroke="#5b1111" stroke-width="1.6"/><path d="M10 84 Q70 76 130 84" stroke="#1e5f74" stroke-width="3"/></svg>`,
+      gate: `<svg width="110" height="84" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="132" height="92" rx="10" fill="rgba(122,20,20,0.08)" stroke="#9c5818" stroke-width="1.5"/><rect x="28" y="28" width="84" height="58" fill="#d4a017" stroke="#5b1111" stroke-width="1.8"/><path d="M52 86 V54 A18 18 0 0 1 88 54 V86" fill="#2c130b"/><polygon points="22,28 70,10 118,28" fill="#7a1414" stroke="#f4c452" stroke-width="1.5"/></svg>`,
+      diya: `<svg width="96" height="84" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 14 C72 34 72 48 60 56 C48 48 48 34 60 14Z" fill="#ff9933" stroke="#b83227" stroke-width="1.5"/><path d="M60 28 C66 38 66 46 60 52 C54 46 54 38 60 28Z" fill="#ffe699"/><path d="M22 60 Q60 90 98 60 Q82 68 60 68 Q38 68 22 60Z" fill="#7a1414" stroke="#f4c452" stroke-width="1.8"/></svg>`,
+      ring: `<svg width="96" height="84" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="54" r="24" stroke="#d4a017" stroke-width="7"/><circle cx="60" cy="24" r="8" fill="#b83227" stroke="#ffe699" stroke-width="2"/></svg>`,
+      mace: `<svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="36" r="22" fill="#d4a017" stroke="#5b1111" stroke-width="2.2"/><path d="M60 58 V102" stroke="#7a1414" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="102" r="5" fill="#f4c452" stroke="#5b1111" stroke-width="1.5"/></svg>`,
+      flame: `<svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 12 C86 42 94 72 60 100 C26 72 34 42 60 12Z" fill="#ff6f00" stroke="#7a1414" stroke-width="2"/><path d="M60 36 C74 54 78 72 60 90 C42 72 46 54 60 36Z" fill="#ffe066"/></svg>`,
+      tree: `<svg width="110" height="84" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="132" height="92" rx="10" fill="rgba(46,125,50,0.1)" stroke="#9c5818" stroke-width="1.5"/><rect x="64" y="54" width="12" height="32" fill="#6d4c41"/><circle cx="70" cy="40" r="24" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.6"/><circle cx="58" cy="44" r="6" fill="#ff9933"/><circle cx="80" cy="36" r="5" fill="#f4c452"/></svg>`,
+      gem: `<svg width="96" height="84" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="60,12 96,42 60,88 24,42" fill="#ffcf56" stroke="#7a1414" stroke-width="2.2"/><polygon points="60,12 76,42 60,88 44,42" fill="#ffe89e" stroke="#9c5818" stroke-width="1.2"/></svg>`,
+      flag: `<svg width="100" height="90" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="34" y1="12" x2="34" y2="90" stroke="#5b1111" stroke-width="4.5" stroke-linecap="round"/><polygon points="36,16 96,34 36,52" fill="#ff9933" stroke="#7a1414" stroke-width="1.8"/><circle cx="56" cy="34" r="6" fill="#ffe699"/></svg>`,
+      crown: `<svg width="100" height="84" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 72 L28 32 L48 54 L60 22 L72 54 L92 32 L102 72 Z" fill="#f4c452" stroke="#7a1414" stroke-width="2"/><rect x="18" y="72" width="84" height="12" rx="3" fill="#7a1414" stroke="#ffe699" stroke-width="1.5"/></svg>`,
+      bow: `<svg width="100" height="84" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 16 Q96 50 40 84" stroke="#7a1414" stroke-width="4" fill="none"/><line x1="40" y1="16" x2="40" y2="84" stroke="#d4a017" stroke-width="2"/><line x1="20" y1="50" x2="100" y2="50" stroke="#b83227" stroke-width="3"/><polygon points="104,50 92,43 92,57" fill="#ff9933"/></svg>`
+    };
+    const BOOKS = {
+      sundar: { title: "सुन्दरकाण्ड", items: [
+// --- Batch 1 (Dohas 1–10) ---
+{
+        label: "Doha 1 — Ocean Leap & Mainaka",
+        art: "ocean",
+        heading: "प्रस्थान एवं मैनाक भेंट",
+        summaryHi: "जाम्बवान् जी के सुन्दर वचन सुनकर हनुमान जी समुद्र लाँघने के लिए तत्पर हुए। मार्ग में समुद्र ने मैनाक पर्वत को विश्राम देने हेतु ऊपर उठाया, पर हनुमान जी ने प्रभु का कार्य पूर्ण होने तक विश्राम स्वीकार नहीं किया।",
+        summaryEn: "Hearing Jambavan's encouraging words, Hanuman prepares to leap across the southern ocean. Mount Mainaka rises to offer rest, which Hanuman politely declines until Shri Rama's mission is complete.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जामवंत के बचन सुहाए । सुनि हनुमंत हृदय अति भाए ॥\nतब लगि मोहि परिखेहु तुम्ह भाई । सहि दुख कंद मूल फल खाई ॥",
+            hi: "जाम्बवान् के सुन्दर वचन हनुमान जी के हृदय को बहुत भाए। उन्होंने कहा—हे भाइयों! कन्द, मूल और फल खाकर दुःख सहते हुए तब तक मेरी प्रतीक्षा करना, जब तक मैं सीता जी का पता लगाकर न लौट आऊँ।",
+            en: "Jambavan's noble words greatly pleased Hanuman. He asked the vanara host to wait patiently until he returned with news of Mata Sita."
+          },
+          {
+            type: "Chaupai",
+            deva: "मैनाकहि कहेउ कपि रामु काजु कीन्हें बिनु मोहि कहाँ बिश्राम ।",
+            hi: "हनुमान जी ने मैनाक पर्वत को प्रणाम करके कहा—प्रभु श्रीराम का कार्य किए बिना मुझे विश्राम कहाँ?",
+            en: "Bowing respectfully to Mount Mainaka, Hanuman said: 'How can there be rest for me before Shri Rama's work is done?'"
+          },
+          {
+            type: "Doha 1",
+            isDoha: true,
+            deva: "जात पवनसुत देवन्ह देखा । जानैं कहुँ बल बुद्धि बिसेषा ॥\nसुरसा नाम अहिन्ह कै माता । पठइन्हि आइ कही तेहिं बाता ॥",
+            hi: "पवनपुत्र हनुमान जी को आकाश मार्ग से जाते हुए देवताओं ने देखा। उनकी विशेष बल और बुद्धि की परीक्षा लेने के लिए उन्होंने सर्पों की माता सुरसा को भेजा।",
+            en: "Seeing Hanuman soaring across the sky, the gods sent Surasa, mother of serpents, to test his strength and wisdom."
+          }
+        ],
+        folio: "1–2"
+      },
+      {
+        label: "Doha 2 — Surasa & Simhika",
+        art: "mountain",
+        heading: "सुरसा परीक्षा एवं सिंहिका वध",
+        summaryHi: "सुरसा ने सौ योजन तक मुख फैलाया, तब हनुमान जी सूक्ष्म रूप धरकर तुरंत उसके मुख से बाहर निकल आए। आगे छाया पकड़ने वाली राक्षसी सिंहिका का भी उन्होंने वध किया।",
+        summaryEn: "When Surasa expands her jaws to a hundred yojanas, Hanuman shrinks to a tiny form and swiftly exits, winning her blessing. Next, he overcomes Simhika, who traps creatures by their shadows.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जस जस सुरसा बदनु बढ़ावा । तासु दून कपि रूप देखावा ॥\nसत जोजन तेहिं आनन कीन्हा । अति लघु रूप पवनसुत लीन्हा ॥",
+            hi: "जैसे-जैसे सुरसा अपना मुख बढ़ाती गई, हनुमान जी ने अपना रूप उससे दोगुना किया। जब उसने सौ योजन का मुख किया, तब पवनपुत्र अत्यंत छोटा रूप लेकर बाहर आ गए।",
+            en: "As Surasa enlarged her mouth, Hanuman doubled his size; when she reached a hundred yojanas, he took a tiny form and slipped out effortlessly."
+          },
+          {
+            type: "Doha 2",
+            isDoha: true,
+            deva: "निसिचरि एक सिंधु महुँ रहई । करि माया नभु के खग गहई ॥\nजीव जंतु जे गगन उड़ाहीं । जल बिलोकि तिन्ह कै परिछाहीं ॥",
+            hi: "समुद्र में एक राक्षसी (सिंहिका) रहती थी जो माया से आकाश में उड़ने वाले पक्षियों की परछाई जल में देखकर उन्हें पकड़ लेती थी। हनुमान जी ने उसका अंत किया।",
+            en: "A demoness named Simhika lurked in the ocean, seizing airborne beings by their shadows on the water. Hanuman defeated her immediately."
+          }
+        ],
+        folio: "3–4"
+      },
+      {
+        label: "Doha 3 — Approaching Lanka",
+        art: "gate",
+        heading: "लंका दर्शन एवं लंकिनी प्रसंग",
+        summaryHi: "समुद्र के उस पार सुवेल पर्वत से हनुमान जी ने स्वर्णमयी लंका को देखा और छोटा रूप धारण कर रात्रि में नगर प्रवेश का निश्चय किया।",
+        summaryEn: "Reaching the far shore, Hanuman views the golden fortress of Lanka from Mount Suvela and decides to enter in miniature form at night.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कनक कोट बिचित्र मनि कृत सुंदरायतना घना ।\nचउहट्ट हट्ट सुबट्ट बीथीं चारु पुर बहु बिधि बना ॥",
+            hi: "सोने के परकोटे और विचित्र मणियों से जड़े हुए सुन्दर भवन, चौराहे, बाज़ार और मार्गों से सुसज्जित लंका नगरी अत्यंत भव्य थी।",
+            en: "With golden ramparts and gem-studded mansions, Lanka gleamed with wide avenues and ornate courtyards."
+          },
+          {
+            type: "Doha 3",
+            isDoha: true,
+            deva: "मसक समान रूप कपि धरी । लंकहि चलेउ सुमिरि नरहरी ॥\nनाम लंकिनी एक निसिचरी । सो कह चलेसि मोहि निंदरी ॥",
+            hi: "मच्छर के समान छोटा रूप धारण कर प्रभु श्रीराम का स्मरण करते हुए हनुमान जी लंका की ओर चले। द्वार पर लंकिनी नामक राक्षसी ने उन्हें रोका।",
+            en: "Assuming a form as small as a gnat while remembering Shri Rama, Hanuman approached Lanka's gate where Lankini halted him."
+          }
+        ],
+        folio: "5–6"
+      },
+      {
+        label: "Doha 4 — Entering Lanka",
+        art: "diya",
+        heading: "लंकिनी उद्धार एवं नगर प्रवेश",
+        summaryHi: "हनुमान जी के एक मुष्टिका प्रहार से लंकिनी व्याकुल हो गई और उसे ब्रह्मा जी का वरदान स्मरण हुआ कि कपि के मारने पर रावण के कुल का अंत निकट है।",
+        summaryEn: "Struck by Hanuman's fist, Lankini recalls Brahma's prophecy that Lanka's downfall begins the day a vanara defeats her, and she blesses his mission.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "प्रबिसि नगर कीजे सब काजा । हृदयँ राखि कोसलपुर राजा ॥\nगरल सुधा रिपु करहिं मिताई । गोपद सिंधु अनल सितलाई ॥",
+            hi: "अयोध्या के राजा श्रीराम को हृदय में रखकर नगर में प्रवेश करो और सब कार्य करो। प्रभु की कृपा से विष अमृत, शत्रु मित्र और समुद्र गाय के खुर के समान हो जाता है।",
+            en: "Enter the city keeping the King of Ayodhya in your heart; through His grace, poison turns to nectar and the ocean becomes as small as a hoofprint."
+          },
+          {
+            type: "Doha 4",
+            isDoha: true,
+            deva: "अति लघु रूप धरेउ हनुमाना । पैठा नगर सुमिरि भगवाना ॥\nमंदिर मंदिर प्रति करि सोधा । देखे जहँ तहँ अगनित जोधा ॥",
+            hi: "अत्यंत छोटा रूप रखकर भगवान का स्मरण करते हुए हनुमान जी ने नगर में प्रवेश किया और प्रत्येक भवन में माता सीता की खोज की।",
+            en: "Taking an extremely subtle form, Hanuman searched mansion after mansion throughout Lanka for Mata Sita."
+          }
+        ],
+        folio: "7–8"
+      },
+      {
+        label: "Doha 5 — Vibhishana's Home",
+        art: "lotus",
+        heading: "विभीषण गृह एवं भजन महिमा",
+        summaryHi: "राक्षसों की नगरी में भी हनुमान जी को तुलसी और श्रीराम के चिह्नों से अंकित एक पवित्र भवन दिखा—वह भक्त विभीषण का निवास था।",
+        summaryEn: "Even amidst Lanka, Hanuman discovers a serene home marked with the emblem of Shri Rama's bow and tulsi—the dwelling of righteous Vibhishana.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "रामायुध अंकित गृह सोभा बरनि न जाइ ।\nनव तुलसिका बृंद तहँ देखि हरषि कपिराइ ॥",
+            hi: "श्रीराम के आयुधों से अंकित उस भवन की शोभा अकथनीय थी। वहाँ नवीन तुलसी के पौधे देखकर हनुमान जी अत्यंत हर्षित हुए।",
+            en: "The beauty of the home adorned with Shri Rama's emblems was beyond words; seeing fresh tulsi plants there filled Hanuman with joy."
+          },
+          {
+            type: "Doha 5",
+            isDoha: true,
+            deva: "लंका निसिचर निकर निवासा । इहाँ कहाँ सज्जन कर बासा ॥\nमन महुँ तरक करै कपि लागा । तेहीं समय बिभीषनु जागा ॥",
+            hi: "हनुमान जी विचार करने लगे कि राक्षसों के निवास स्थान लंका में सज्जन का घर कहाँ से? ठीक उसी समय विभीषण जी जाग गए।",
+            en: "As Hanuman wondered how a saintly devotee dwelt in Lanka, Vibhishana awakened at that very moment."
+          }
+        ],
+        folio: "9–10"
+      },
+      {
+        label: "Doha 6 — Dialogue with Vibhishana",
+        art: "diya",
+        heading: "हनुमान–विभीषण सत्संग",
+        summaryHi: "दोनों रामभक्तों का मधुर मिलन हुआ। विभीषण जी ने अशोक वाटिका का पता बताया जहाँ माता सीता विराजमान थीं।",
+        summaryEn: "Hanuman and Vibhishana share heartfelt devotion to Shri Rama. Vibhishana reveals that Mata Sita is held in the Ashoka Vatika grove.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुनहु पवनसुत रहनि हमारी । जिमि दसनन्हि महुँ जीभ बिचारी ॥\nतात कबहुँ मोहि जानि अनाथा । करिहहिं कृपा भानुकुल नाथा ॥",
+            hi: "विभीषण जी ने कहा—हे पवनसुत! यहाँ मेरा रहना वैसा ही है जैसे दाँतों के बीच जीभ। क्या सूर्यवंश के नाथ श्रीराम मुझ पर भी कृपा करेंगे?",
+            en: "Vibhishana lamented that he lived like a tongue among sharp teeth, hoping Shri Rama would one day show him mercy."
+          },
+          {
+            type: "Doha 6",
+            isDoha: true,
+            deva: "तब हनुमंत कही सब राम कथा निज नाम ।\nसुनत जुगल तन पुलक मन मगन सुमिरि गुन ग्राम ॥",
+            hi: "तब हनुमान जी ने अपना परिचय और श्रीराम की कथा सुनाई। दोनों के शरीर पुलकित हो गए और मन प्रभु के गुणों में मग्न हो गया।",
+            en: "Hanuman shared his name and Shri Rama's story, filling both hearts with ecstatic joy."
+          }
+        ],
+        folio: "11–12"
+      },
+      {
+        label: "Doha 7 — Beholding Mata Sita",
+        art: "lotus",
+        heading: "अशोक वाटिका एवं माता सीता दर्शन",
+        summaryHi: "अशोक वाटिका पहुँचकर वृक्ष पर छिपकर हनुमान जी ने माता सीता को देखा, जो श्रीराम के नाम के ध्यान में लीन थीं।",
+        summaryEn: "Entering Ashoka Vatika and perching unseen in a tree, Hanuman beholds Mata Sita deeply absorbed in the remembrance of Shri Rama.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कृस तनु सीस जटा एक बेनी । जपति हृदयँ रघुपति गुन श्रेनी ॥\nनिज पद नयन दिएँ मन राम पद कमल लीन ।",
+            hi: "माता सीता कृशकाय और एक वेणी धारण किए हृदय में श्रीरघुनाथ के गुणों का जप कर रही थीं। उनका मन श्रीराम के चरणकमलों में लीन था।",
+            en: "Frail in form and serene in resolve, Mata Sita meditated silently on the lotus feet of Shri Rama."
+          },
+          {
+            type: "Doha 7",
+            isDoha: true,
+            deva: "देखि मनहि महुँ कीन्ह प्रनामा । बैठेहिं बीति जात निसि जामा ॥\nकृस तनु सीस जटा एक बेनी । जपति हृदयँ रघुपति गुन श्रेनी ॥",
+            hi: "हनुमान जी ने मन ही मन माता सीता को प्रणाम किया और उचित अवसर की प्रतीक्षा में वृक्ष पर बैठे रहे।",
+            en: "Hanuman bowed mentally to Mata Sita and waited patiently in the branches for the right moment to speak."
+          }
+        ],
+        folio: "13–14"
+      },
+      {
+        label: "Doha 8 — Ravana's Arrival",
+        art: "gate",
+        heading: "रावण संवाद एवं माता का धैर्य",
+        summaryHi: "उसी समय रावण वहाँ आया और नाना प्रकार के प्रलोभन व भय दिखाने लगा, पर माता सीता ने तिनके की आड़ लेकर उसे धर्म का मार्ग समझाया।",
+        summaryEn: "Ravana arrives with threats and temptations, yet Mata Sita holds up a blade of grass and calmly reminds him of Shri Rama's righteousness.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "तृन धरि ओट कहति बैदेही । सुमिरि अवधपति परम सनेही ॥\nसुनु दसमुख खद्योत प्रकासा । कबहुँ कि नलिनी करइ बिकासा ॥",
+            hi: "तिनके की आड़ कर माता सीता बोलीं—हे दसमुख! क्या जुगनू के प्रकाश से कभी कमलिनी खिल सकती है?",
+            en: "Placing a blade of grass between them, Sita asked: 'Can the faint glimmer of a firefly ever cause a lotus to bloom?'"
+          },
+          {
+            type: "Doha 8",
+            isDoha: true,
+            deva: "सीता तैं मम कृत अपमाना । कटिहउँ तव सिर कठिन कृपाना ॥\nनाहिं त सपदि मानु मम बानी । सुमुखि होति न त जीवन हानी ॥",
+            hi: "क्रोधित होकर रावण ने तलवार उठाई और एक माह की अवधि देकर लौट गया।",
+            en: "Enraged, Ravana raised his sword and departed after setting a harsh one-month ultimatum."
+          }
+        ],
+        folio: "15–16"
+      },
+      {
+        label: "Doha 9 — Trijata's Comfort",
+        art: "diya",
+        heading: "त्रिजटा का स्वप्न एवं आश्वासन",
+        summaryHi: "रावण के जाने के बाद राक्षसियों के बीच धर्मशीला त्रिजटा ने अपना स्वप्न सुनाया जिसमें लंका के पतन और श्रीराम की विजय का संकेत था।",
+        summaryEn: "After Ravana leaves, the kind-hearted Trijata shares a prophetic dream foretelling Lanka's fall and Shri Rama's triumphant rescue.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "त्रिजटा नाम राच्छसी एका । राम चरन रति निपुन बिबेका ॥\nसबन्हौ बोलि सुनाएसि सपना । सीतहि सेइ करहु हित अपना ॥",
+            hi: "त्रिजटा नामक एक विवेकी राक्षसी ने सबको बुलाकर अपना स्वप्न सुनाया और कहा—माता सीता की सेवा कर अपना कल्याण करो।",
+            en: "Trijata, wise and devoted to Shri Rama, urged the guards to honor Mata Sita and seek their own well-being."
+          },
+          {
+            type: "Doha 9",
+            isDoha: true,
+            deva: "यह सपना मैं कहउँ पुकारी । होइहि सत्य गएँ दिन चारी ॥\nतासु बचन सुनि ते सब डरीं । जनकसुता के चरनन्हि परीं ॥",
+            hi: "त्रिजटा के सत्य वचन सुनकर सभी राक्षसियाँ डर गईं और माता सीता के चरणों में गिर पड़ीं।",
+            en: "Frightened by Trijata's prophecy, the guards fell at Mata Sita's feet begging forgiveness."
+          }
+        ],
+        folio: "17–18"
+      },
+      {
+        label: "Doha 10 — The Signet Ring (Mudrika)",
+        art: "ring",
+        heading: "मुद्रिका अर्पण एवं आशा का संचार",
+        summaryHi: "एकांत होने पर हनुमान जी ने वृक्ष से श्रीराम के नाम से अंकित मुद्रिका गिराई। माता सीता को लगा मानो साक्षात् प्रभु का संदेश आ गया हो।",
+        summaryEn: "Once the grove is quiet, Hanuman gently drops Shri Rama's inscribed signet ring before Mata Sita, instantly rekindling her hope.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "तब देखी मुद्रिका मनोहर । राम नाम अंकित अति सुंदर ॥\nचकित चितव मुदरी पहिचानी । हरष बिषाद हृदयँ अकुलानी ॥",
+            hi: "माता सीता ने श्रीराम नाम से अंकित सुन्दर मुद्रिका देखी और पहचानते ही हर्ष व विस्मय से भर उठीं।",
+            en: "Recognizing the exquisite ring engraved with Shri Rama's name, Mata Sita was overwhelmed with wonder and relief."
+          },
+          {
+            type: "Doha 10",
+            isDoha: true,
+            deva: "रामचंद्र गुन बरनैं लागा । सुनतहिं सीता कर दुख भागा ॥\nलागीं सुनैं श्रवन मन लाई । आदिहु तें सब कथा सुनाई ॥",
+            hi: "हनुमान जी मधुर स्वर में श्रीराम के गुणों का वर्णन करने लगे। उसे सुनते ही माता सीता का दुःख दूर हो गया और वे ध्यानपूर्वक सारी कथा सुनने लगीं।",
+            en: "As Hanuman began softly recounting Shri Rama's virtues, Mata Sita's sorrow vanished and she listened intently from the very beginning."
+          }
+        ],
+        folio: "19–20"
+      },
+// --- Batch 2 (Dohas 11–20) ---
+{
+        label: "Doha 11 — Sita–Hanuman Dialogue",
+        art: "lotus",
+        heading: "माता सीता और हनुमान जी का संवाद",
+        summaryHi: "हनुमान जी वृक्ष से उतरकर माता सीता के चरणों में प्रणाम करते हैं और श्रीराम की विरह-दशा व प्रेम का संदेश सुनाकर उन्हें आश्वस्त करते हैं।",
+        summaryEn: "Descending from the tree, Hanuman bows before Mata Sita and conveys Shri Rama's deep longing and assurance of rescue.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "अब कहु कुसल जाउँ बलिहारी । अनुज सहित सुख भवन खरारी ॥\nकोमलचित कृपाल रघुराई । कपि केहि हेतु धरी निठुराई ॥",
+            hi: "माता सीता ने पूछा—हे तात! लक्ष्मण सहित सुखधाम श्रीराम कुशल से हैं न? कोमल हृदय और कृपालु रघुनाथ जी ने मेरे प्रति यह निष्ठुरता क्यों धारण की?",
+            en: "Mata Sita asked: 'Tell me, are Shri Rama and Lakshmana well? Why has the gentle, merciful Lord lingered so long?'"
+          },
+          {
+            type: "Doha 11",
+            isDoha: true,
+            deva: "अस मैं अधम सखा सुनु मोहू पर रघुबीर ।\nकीन्ही कृपा सुमिरि गुन भरे बिलोचन नीर ॥",
+            hi: "हनुमान जी बोले—मैं तुच्छ वानर हूँ, फिर भी श्रीरघुवीर ने मुझ पर असीम कृपा की। यह कहकर प्रभु के गुणों का स्मरण करते हुए उनके नेत्रों में प्रेम के आँसू भर आए।",
+            en: "Hanuman replied humbly that even upon him Shri Rama bestowed boundless grace; recalling His virtues, Hanuman's eyes filled with tears."
+          }
+        ],
+        folio: "21–22"
+      },
+      {
+        label: "Doha 12 — Assurance of Victory",
+        art: "diya",
+        heading: "सन्देश एवं विश्वरूप आश्वासन",
+        summaryHi: "हनुमान जी माता सीता को विश्वास दिलाते हैं कि कुछ ही दिनों में श्रीराम विशाल वानर सेना सहित लंका पर आक्रमण कर असुरों का संहार करेंगे।",
+        summaryEn: "Hanuman assures Mata Sita that Shri Rama will soon arrive with the vast vanara army to defeat Ravana and liberate her.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कहेउ राम बियोग तव सीता । मो कहुँ सकल भए बिपरीता ॥\nतब हनुमंत बिमल उर ध्यावा । कनक भूधराकार सरीरा ॥",
+            hi: "हनुमान जी ने कहा—प्रभु श्रीराम ने संदेश भेजा है कि तुम्हारे वियोग में मुझे सब कुछ विपरीत प्रतीत हो रहा है। फिर उन्होंने सुमेरु पर्वत के समान विशाल रूप प्रकट किया।",
+            en: "Hanuman delivered Shri Rama's loving message and revealed his colossal form, radiant like a golden mountain, dispelling all doubt."
+          },
+          {
+            type: "Doha 12",
+            isDoha: true,
+            deva: "अचल होउ अजर अमर सुत होहू । कृपा सिंधु सुत होइ तुम्ह मोहू ॥\nदेउ आसीस कपिहि मन मानी । अति प्रसन्न भइ जनक भवानी ॥",
+            hi: "माता सीता ने अत्यंत प्रसन्न होकर हनुमान जी को आशीर्वाद दिया—हे पुत्र! तुम अजर, अमर और गुणों के निधान होओ।",
+            en: "Delighted, Mata Sita blessed Hanuman: 'May you be immortal, ageless, and a treasure of virtues.'"
+          }
+        ],
+        folio: "23–24"
+      },
+      {
+        label: "Doha 13 — Permission for the Orchard",
+        art: "tree",
+        heading: "फल खाने की आज्ञा",
+        summaryHi: "भूख लगने पर हनुमान जी ने माता सीता से अशोक वाटिका के मीठे फल खाने की आज्ञा माँगी, ताकि वे रावण के बल का भी परीक्षण कर सकें।",
+        summaryEn: "Feeling hungry, Hanuman respectfully seeks Mata Sita's permission to eat fruits from the Ashoka orchard, subtly preparing to test Lanka's might.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "लागि भूख अति देखि सुहाए । फल लागैं अति मधुर सुहाए ॥\nसुनहु मातु मोहि अतिसय भूखा । लागि देखि सुंदर फल रूखा ॥",
+            hi: "सुन्दर फलों से लदे वृक्ष देखकर हनुमान जी ने कहा—हे माता! इन सुन्दर फलों को देखकर मुझे बहुत भूख लग रही है।",
+            en: "Beholding the lush fruit-laden trees, Hanuman said: 'Mother, seeing these sweet fruits makes me very hungry.'"
+          },
+          {
+            type: "Doha 13",
+            isDoha: true,
+            deva: "देखि बुद्धि बल निपुन कपि कहेउ जानकीं जाहु ।\nरघुपति चरन हृदयँ धरि तात मधुर फल खाहु ॥",
+            hi: "हनुमान जी को बुद्धि और बल में निपुण देखकर माता सीता ने कहा—जाओ तात, श्रीरघुनाथ जी के चरणों को हृदय में धारण कर मीठे फल खाओ।",
+            en: "Recognizing his wisdom and strength, Mata Sita said: 'Go, dear son, keeping Shri Rama's feet in your heart, partake of the sweet fruits.'"
+          }
+        ],
+        folio: "25–26"
+      },
+      {
+        label: "Doha 14 — Vanquishing the Guards",
+        art: "mace",
+        heading: "वाटिका विध्वंस एवं रक्षकों का वध",
+        summaryHi: "हनुमान जी फल खाने लगे और वृक्ष उखाड़ने लगे। रक्षा के लिए आए राक्षस योद्धाओं को उन्होंने एक-एक करके परास्त किया।",
+        summaryEn: "Hanuman eats the fruits and uproots trees; when demon guards rush in to stop him, he defeats them effortlessly.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "चलेउ नाइ सिरु पैठेउ बागा । फल खाएसि तरु तोरैं लागा ॥\nरहे तहाँ बहु भट रखवारे । कछु मारेसि कछु जाइ पुकारे ॥",
+            hi: "सिर नवाकर हनुमान जी बागीचे में गए, फल खाए और वृक्ष तोड़ने लगे। वहाँ अनेक वीर रक्षक थे; कुछ को उन्होंने मार गिराया और कुछ ने रावण से जाकर पुकार की।",
+            en: "Entering the grove after bowing, Hanuman ate fruits and snapped trees; some guards fell in battle while others fled to warn Ravana."
+          },
+          {
+            type: "Doha 14",
+            isDoha: true,
+            deva: "कछु मारेसि कछु मर्देसि कछु मिलएसि धरि धूरि ।\nकछु पुनि जाइ पुकारे प्रभु मर्कट बल भूरि ॥",
+            hi: "राक्षसों ने रावण से जाकर कहा—हे प्रभु! एक अत्यंत बलशाली वानर ने बहुतों को मार डाला और वाटिका उजाड़ दी।",
+            en: "Terrified survivors cried to Ravana: 'Lord, a monkey of immense strength has devastated the grove and defeated our warriors!'"
+          }
+        ],
+        folio: "27–28"
+      },
+      {
+        label: "Doha 15 — Aksha Kumar Defeated",
+        art: "mace",
+        heading: "अक्षय कुमार वध",
+        summaryHi: "रावण ने अपने पराक्रमी पुत्र अक्षय कुमार को भेजा, पर हनुमान जी ने उसे भी एक ही क्षण में यमलोक पहुँचा दिया।",
+        summaryEn: "Ravana dispatches his mighty son Aksha Kumar with a force of warriors, yet Hanuman swiftly defeats him in battle.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुनि सुत बध लंकेस रिसाना । पठएसि मेघनाद बलवाना ॥\nमारसि जनि सुत बांधेसु ताही । देखिअ कपिहि कहाँ कर आही ॥",
+            hi: "अक्षय कुमार के वध का समाचार सुनकर रावण अत्यंत क्रोधित हुआ और बलवान मेघनाद से कहा—उसे मारना नहीं, बाँधकर मेरे सामने लाओ।",
+            en: "Furious at Aksha Kumar's fall, Ravana summoned Indrajit (Meghnad) and ordered: 'Do not slay him; bind him and bring him before me.'"
+          },
+          {
+            type: "Doha 15",
+            isDoha: true,
+            deva: "तेहिं देखी कपि मुरुछित भयऊ । नागपास बाँधि लंके लयऊ ॥\nब्रह्म अस्त्र तेहिं साँधा कपि मन कीन्ह बिचार ।",
+            hi: "जब मेघनाद ने ब्रह्मास्त्र चलाया, तो ब्रह्मा जी का सम्मान रखने के लिए हनुमान जी स्वयं ही नागपाश में बँध गए।",
+            en: "When Indrajit discharged the Brahmastra, Hanuman willingly submitted to the bond out of reverence for Lord Brahma."
+          }
+        ],
+        folio: "29–30"
+      },
+      {
+        label: "Doha 16 — In Ravana's Court",
+        art: "gate",
+        heading: "रावण की सभा में हनुमान जी",
+        summaryHi: "बाँधकर रावण के दरबार में लाए गए हनुमान जी निडर खड़े रहे और रावण की भव्य सभा के सामने श्रीराम की महिमा का उद्घोष किया।",
+        summaryEn: "Brought bound before Ravana's glittering court, Hanuman stands fearless and unshaken amidst the demon lords.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कपिहि बिलोकि दसानन बिहसा कहि दुर्बाद ।\nसुत बध सुरति कीन्हि पुनि उपजा हृदयँ बिषाद ॥",
+            hi: "हनुमान जी को देखकर रावण कटु वचन कहकर हँसा, पर पुत्र वध का स्मरण आते ही उसके हृदय में गहरा विषाद भर गया।",
+            en: "Seeing Hanuman, Ravana laughed mockingly, though grief over his fallen son soon shadowed his pride."
+          },
+          {
+            type: "Doha 16",
+            isDoha: true,
+            deva: "कह लंकेस कवन तैं कीसा । केहिं के बल घालेहि बन खीसा ॥\nकी धौं श्रवन सुनेहि नहिं मोही । देखउँ अति असंक सठ तोही ॥",
+            hi: "रावण बोला—रे वानर! तू कौन है और किसके बल पर तूने वन उजाड़ा? क्या तूने मेरा नाम नहीं सुना जो इतना निडर खड़ा है?",
+            en: "Ravana demanded: 'Who are you, monkey, and by whose strength did you ruin my grove? Have you never heard of my might?'"
+          }
+        ],
+        folio: "31–32"
+      },
+      {
+        label: "Doha 17 — Fearless Counsel",
+        art: "diya",
+        heading: "श्रीराम प्रताप का उपदेश",
+        summaryHi: "हनुमान जी ने रावण को उत्तर दिया कि वे उसी प्रभु श्रीराम के दूत हैं जिनके बल से सृष्टि का संचालन होता है, और माता सीता को ससम्मान लौटा देने की सीख दी।",
+        summaryEn: "Hanuman proclaims himself the messenger of Shri Rama, reminding Ravana of the Lord's supreme majesty and advising him to return Mata Sita.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जासु नाम जपि सुनहु भवानी । भव बंधन काटहिं नर ग्यानी ॥\nतासु दूत कि बंध तरु आवा । प्रभु कारज लगि कपिहिं बँधावा ॥",
+            hi: "जिन प्रभु के नाम का जप करके ज्ञानी जन संसार के बंधन काट देते हैं, उनका दूत कभी साधारण बंधन में नहीं बँध सकता—वह तो केवल प्रभु-कार्य के लिए बँधा है।",
+            en: "He whose mere name cuts the bonds of worldly existence—how could His messenger truly be bound except to fulfill His mission?"
+          },
+          {
+            type: "Doha 17",
+            isDoha: true,
+            deva: "सुनि कपि बचन बहुत खिसिआना । बेगि न हरहु मूढ़ कर प्राना ॥\nसुनत निसाचर मारन धाए । सचिवन्ह सहित बिभीषनु आए ॥",
+            hi: "हनुमान जी के सत्य वचन सुनकर रावण क्रोधित हो उठा और उनके वध की आज्ञा दी। तब विभीषण जी ने आकर नीति का स्मरण कराया।",
+            en: "Infuriated, Ravana ordered Hanuman's execution, until righteous Vibhishana intervened to remind the court that an envoy cannot be slain."
+          }
+        ],
+        folio: "33–34"
+      },
+      {
+        label: "Doha 18 — Tail Set Ablaze",
+        art: "flame",
+        heading: "पूँछ में आग एवं लंका दहन प्रारंभ",
+        summaryHi: "विभीषण के परामर्श पर रावण ने वध के बजाय हनुमान जी की पूँछ में कपड़ा और तेल लपेटकर आग लगाने का आदेश दिया।",
+        summaryEn: "Heeding Vibhishana's counsel against killing a messenger, Ravana orders that cloth soaked in oil be wrapped around Hanuman's tail and set ablaze.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "नाइ सीस करि बिनय बहुता । नीति बिरोध न मारिअ दूता ॥\nआन दंड कछु करिअ गोसाँई । सबहीं कहा मंत्र भल भाई ॥",
+            hi: "विभीषण ने विनम्रता से कहा—नीति के अनुसार दूत का वध नहीं किया जाता; कोई अन्य दंड दिया जाए। सब मंत्रियों ने इस बात का समर्थन किया।",
+            en: "Bowing low, Vibhishana said: 'Slaying an envoy violates dharma; impose another punishment.' The ministers agreed."
+          },
+          {
+            type: "Doha 18",
+            isDoha: true,
+            deva: "रहा न नगर बसन घृत तेला । बाढ़ी पूँछ कीन्ह कपि खेला ॥\nकौतुक कहँ आए पुरबासी । मारहिं चरन करहिं बहु हाँसी ॥",
+            hi: "हनुमान जी ने खेल-खेल में अपनी पूँछ इतनी बढ़ा दी कि पूरे नगर का कपड़ा, घी और तेल समाप्त हो गया।",
+            en: "Playfully lengthening his tail, Hanuman exhausted every scrap of cloth, oil, and ghee in all of Lanka."
+          }
+        ],
+        folio: "35–36"
+      },
+      {
+        label: "Doha 19 — Burning of Lanka",
+        art: "flame",
+        heading: "स्वर्ण लंका दहन",
+        summaryHi: "आग लगते ही हनुमान जी सूक्ष्म रूप धारण कर बंधनों से मुक्त हो गए और एक अटारी से दूसरी अटारी पर कूदते हुए विभीषण के घर को छोड़कर पूरी लंका जला डाली।",
+        summaryEn: "Freeing himself effortlessly, Hanuman leaps from rooftop to rooftop, engulfing golden Lanka in flames while sparing Vibhishana's home.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "हरि प्रेरित तेहि अवसर चले मरुत उनचास ।\nअट्टहास करि गर्जा कपि बढ़ि लाग अकास ॥",
+            hi: "प्रभु की प्रेरणा से उस समय उनचासों पवन चलने लगे। हनुमान जी अट्टहास कर गरजे और विशाल रूप धारण कर आकाश को छूने लगे।",
+            en: "Stirred by divine will, forty-nine fierce winds swept through Lanka as Hanuman roared and soared toward the sky."
+          },
+          {
+            type: "Doha 19",
+            isDoha: true,
+            deva: "उलटि पलटि लंका सब जारी । कूदि परा पुनि सिंधु मझारी ॥\nपूँछ बुझाइ खोइ श्रम धरी लघु रूप बहोरि ।",
+            hi: "सारी लंका को जलाकर हनुमान जी समुद्र में कूद पड़े, अपनी पूँछ की आग बुझाई और थकान मिटाकर पुनः छोटा रूप धारण कर लिया।",
+            en: "Having reduced Lanka to ashes, Hanuman plunged into the ocean to extinguish his tail and cool himself."
+          }
+        ],
+        folio: "37–38"
+      },
+      {
+        label: "Doha 20 — Receiving the Chudamani",
+        art: "lotus",
+        heading: "माता सीता से चूड़ामणि प्राप्ति",
+        summaryHi: "हनुमान जी पुनः माता सीता के पास लौटे, उन्हें प्रणाम कर कोई पहचान-चिह्न माँगा। माता सीता ने अपनी चूड़ामणि उतारकर श्रीराम के लिए दे दी।",
+        summaryEn: "Returning to Mata Sita, Hanuman asks for a token to present to Shri Rama; she graciously entrusts him with her radiant Chudamani crest-jewel.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "तात सक्रसुत कथा सुनाएहु । बान प्रताप प्रभुहि समुझाएहु ॥\nमास दिवस महुँ नाथु न आवा । तौ पुनि मोहि जिअत नहिं पावा ॥",
+            hi: "माता सीता ने कहा—हे तात! प्रभु को जयन्त की कथा सुनाना और कहना कि यदि वे एक मास में नहीं आए तो मुझे जीवित नहीं पाएँगे।",
+            en: "Mata Sita sent a personal token and reminder to Shri Rama, begging Him to arrive within the month."
+          },
+          {
+            type: "Doha 20",
+            isDoha: true,
+            deva: "चूड़ामनि उतारि तब दयउ हर्ष समेत ।\nकहि दीन बचन कर जोरि मातु पद सीस धरेत ॥",
+            hi: "तब माता सीता ने अपनी चूड़ामणि उतारकर हनुमान जी को दी और हनुमान जी ने श्रद्धापूर्वक उनके चरणों में शीश नवाया।",
+            en: "Taking off her Chudamani crest-jewel, Mata Sita handed it to Hanuman, who bowed deeply at her feet before beginning his return leap."
+          }
+        ],
+        folio: "39–40"
+      },
+// --- Batch 3 (Dohas 21–30) ---
+{
+        label: "Doha 21 — Departure from Lanka",
+        art: "lotus",
+        heading: "माता सीता से विदाई एवं आशीर्वाद",
+        summaryHi: "चूड़ामणि प्राप्त कर हनुमान जी ने माता सीता के चरणों में पुनः प्रणाम किया और प्रभु श्रीराम के शीघ्र आगमन का विश्वास दिलाकर लंका से प्रस्थान किया।",
+        summaryEn: "Receiving the Chudamani jewel, Hanuman bows once more at Mata Sita's feet, reassures her of Shri Rama's imminent arrival, and departs Lanka.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "अबहीं मातु मैं जाउँ लवाई । प्रभु आयसु नहिं राम दोहाई ॥\nकछुक दिवस जननी धरु धीरा । कपिन्ह सहित अइहहिं रघुबीरा ॥",
+            hi: "हनुमान जी बोले—हे माता! मैं अभी आपको ले जाऊँ, पर प्रभु की आज्ञा नहीं है। कुछ ही दिन धैर्य रखो, श्रीराम वानर सेना सहित स्वयं पधारेंगे।",
+            en: "Hanuman said: 'Mother, I could carry you now, yet I await the Lord's command. Hold courage for a few days; Shri Rama Himself will come with the army.'"
+          },
+          {
+            type: "Doha 21",
+            isDoha: true,
+            deva: "सहि तव बचन बिलोकै लागी । जानकीं कृपा करहु अनुरागी ॥\nनाइ सीस पद अति हरषानी । चलेउ पवनसुत मन मानी ॥",
+            hi: "माता सीता से प्रेमपूर्ण आशीर्वाद प्राप्त कर और चरणों में शीश नवाकर पवनपुत्र हनुमान जी अत्यंत प्रसन्न मन से लौट चले।",
+            en: "Blessed lovingly by Mata Sita, Hanuman bowed low and set out homeward with a joyous heart."
+          }
+        ],
+        folio: "41–42"
+      },
+      {
+        label: "Doha 22 — Return Leap Across the Ocean",
+        art: "ocean",
+        heading: "समुद्र पार प्रत्यागमन",
+        summaryHi: "उत्तर पर्वत से छलांग लगाकर हनुमान जी हर्षध्वनि के साथ समुद्र पार लौटे। तट पर प्रतीक्षा कर रहे वानर उनके हर्ष से ही जान गए कि कार्य सफल हुआ।",
+        summaryEn: "Leaping north across the ocean with a triumphant roar, Hanuman returns to the waiting vanaras, who sense victory before a single word is spoken.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "चलेउ नाइ सिरु पैठेउ बागा । अब पुनि सिंधु पार कपि लागा ॥\nसुनि कपि किलकिला हरषे भ्राता । जानि काजु सिध हर्ष न माथा ॥",
+            hi: "हनुमान जी की प्रसन्न गर्जना सुनते ही सभी वानर भाई हर्षित हो उठे और समझ गए कि सीता जी की खोज सफल हो गई है।",
+            en: "Hearing Hanuman's jubilant roar across the sky, the vanaras knew instantly that the search had succeeded."
+          },
+          {
+            type: "Doha 22",
+            isDoha: true,
+            deva: "आइ सबन्हि नावा पद सीसा । मिलेउ सबन्हि अति प्रेम कपीसा ॥\nपूँछी कुसल कुसल पद देखी । राम कृपाँ भा काजु बिसेषी ॥",
+            hi: "लौटकर हनुमान जी ने सबके चरणों में प्रणाम किया और सबने प्रेम से गले लगाया। उन्होंने कहा—प्रभु श्रीराम की कृपा से कार्य पूर्ण हुआ।",
+            en: "Greeting his companions with humble embraces, Hanuman announced: 'By Shri Rama's grace, our mission is accomplished!'"
+          }
+        ],
+        folio: "43–44"
+      },
+      {
+        label: "Doha 23 — Joy in Madhuvana",
+        art: "tree",
+        heading: "मधुवन प्रवेश एवं हर्षोत्सव",
+        summaryHi: "जाम्बवान् और अंगद सहित सभी वानर किष्किन्धा लौटते समय मार्ग में सुग्रीव के मधुर फल वाले मधुवन में रुके और प्रसन्नता से फल खाने लगे।",
+        summaryEn: "Returning toward Kishkindha, the rejoicing vanaras stop at Sugriva's lush orchard Madhuvana to celebrate the joyful news.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जाइ मधूबन सब फल खाए । रखवारे सब डरपि पलाए ॥\nदधिमुख जाइ सुग्रीवहि भाखा । पुनि हरषे कपिराउ सुलाखा ॥",
+            hi: "सबने मधुवन के मधुर फल खाए। रक्षक दधिमुख ने जब सुग्रीव को यह सूचना दी, तब सुग्रीव समझ गए कि वानर सफल होकर लौटे हैं।",
+            en: "As the vanaras feasted in Madhuvana, keeper Dadhimukha reported to Sugriva—who smiled, knowing only victory brings such celebration."
+          },
+          {
+            type: "Doha 23",
+            isDoha: true,
+            deva: "मधुबन फल सब खाहिं हरषे हरष अपार ।\nराम काजु करि आइअ अब चलि प्रभुहि निहार ॥",
+            hi: "अपार हर्ष से भरे वानरों ने निश्चय किया—अब शीघ्र चलकर प्रभु श्रीराम को यह शुभ समाचार सुनाया जाए।",
+            en: "Overflowing with joy, the vanaras hastened onward to bring the glad tidings to Shri Rama."
+          }
+        ],
+        folio: "45–46"
+      },
+      {
+        label: "Doha 24 — Meeting Shri Rama",
+        art: "diya",
+        heading: "प्रभु श्रीराम एवं सुग्रीव से भेंट",
+        summaryHi: "किष्किन्धा पहुँचकर अंगद और जाम्बवान् ने श्रीराम को प्रणाम किया तथा हनुमान जी के अद्भुत पराक्रम का वर्णन किया।",
+        summaryEn: "Reaching Kishkindha, Angada and Jambavan bow before Shri Rama and recount Hanuman's extraordinary feats across the sea.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "नाथ काजु कीन्हेउ हनुमाना । राखे सकल कपिन्ह के प्राना ॥\nसुनि सुग्रीव बहुरि तेहि मिलेऊ । कपिन्ह सहित रघुपति पहिं चलेऊ ॥",
+            hi: "जाम्बवान् ने कहा—हे नाथ! यह सारा कार्य हनुमान ने किया और हम सब वानरों के प्राण बचा लिए। तब सब श्रीराम के पास आए।",
+            en: "Jambavan declared: 'Lord, Hanuman accomplished everything and restored life to the entire host!'"
+          },
+          {
+            type: "Doha 24",
+            isDoha: true,
+            deva: "राम कपिन्ह जब आवत देखा । किएँ काजु मन हरष बिसेषा ॥\nफटिक सिला बैठे द्वौ भाई । परे सकल कपि चरनन्हि जाई ॥",
+            hi: "प्रभु श्रीराम ने जब कार्य पूर्ण कर लौटते वानरों को देखा तो अत्यंत प्रसन्न हुए। स्फटिक शिला पर बैठे दोनों भाइयों के चरणों में सब वानर गिर पड़े।",
+            en: "Seated upon a crystal rock with Lakshmana, Shri Rama rejoiced as every vanara bowed at His feet."
+          }
+        ],
+        folio: "47–48"
+      },
+      {
+        label: "Doha 25 — Hanuman's Humble Report",
+        art: "lotus",
+        heading: "हनुमान जी का विनम्र वृत्तांत",
+        summaryHi: "प्रभु श्रीराम ने प्रेमपूर्वक माता सीता का कुशलक्षेम पूछा। हनुमान जी ने अत्यंत विनम्रता से कहा कि माता आपके नाम का जप करती हुई प्रतीक्षा कर रही हैं।",
+        summaryEn: "Shri Rama tenderly asks after Mata Sita; Hanuman humbly reports her steadfast devotion and longing.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कहहु तात केहि भाँति जानकी । रहति करति रच्छा स्वप्रान की ॥\nनाम पाहरू दिवस निसि ध्यान तुम्हार कपाट ।",
+            hi: "हनुमान जी ने कहा—हे नाथ! दिन-रात आपका नाम ही उनका पहरेदार है और आपका ध्यान ही कपाट है; इस प्रकार माता अपने प्राणों की रक्षा कर रही हैं।",
+            en: "'Day and night,' Hanuman said, 'Your name is her guardian and meditation upon You is the door protecting her life.'"
+          },
+          {
+            type: "Doha 25",
+            isDoha: true,
+            deva: "लोचन निज पद जंत्रित जाहिं प्रान केहिं बाट ।\nतब हनुमंत कही सब सीता कर संदेस ॥",
+            hi: "अपने नेत्रों को आपके चरणों में लगाकर वे धैर्य धारण किए हुए हैं—यह कहकर हनुमान जी ने माता का सम्पूर्ण संदेश सुनाया।",
+            en: "With her gaze fixed steadily on Your feet in contemplation, she awaits You—so Hanuman delivered Mata Sita's entire message."
+          }
+        ],
+        folio: "49–50"
+      },
+      {
+        label: "Doha 26 — Presenting the Chudamani",
+        art: "gem",
+        heading: "चूड़ामणि अर्पण एवं प्रभु की भावुकता",
+        summaryHi: "हनुमान जी ने माता सीता की चूड़ामणि प्रभु श्रीराम के हाथ में रखी। उसे देखकर श्रीराम के नेत्रों में प्रेम और करुणा के अश्रु भर आए।",
+        summaryEn: "Hanuman places Mata Sita's Chudamani crest-jewel into Shri Rama's hands; beholding it, the Lord's eyes brim with tears of love.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "चूड़ामनि रघुपतिहि दै नाइ सीस सुखु पाय ।\nहृदयँ लाइ प्रभु लीन्ह सो भरत अनुज मुसुकाय ॥",
+            hi: "हनुमान जी ने चूड़ामणि श्रीरघुनाथ जी को दी। प्रभु ने उसे अपने हृदय से लगा लिया और उनकी आँखें प्रेम से भर आईं।",
+            en: "Receiving the Chudamani from Hanuman, Shri Rama pressed it tenderly to His heart."
+          },
+          {
+            type: "Doha 26",
+            isDoha: true,
+            deva: "कहहु कपिहि केहि बिधि उतरउँ तोर ।\nदेखेउँ मन महुँ बिचारि न कोउ सम मोहि और ॥",
+            hi: "श्रीराम ने कहा—हे हनुमान! मैं मन में विचार कर देख चुका हूँ, तुम जैसा उपकारी इस संसार में कोई दूसरा नहीं है।",
+            en: "Shri Rama declared: 'I have reflected deeply—no one in all the worlds equals your selfless service.'"
+          }
+        ],
+        folio: "51–52"
+      },
+      {
+        label: "Doha 27 — Shri Rama's Gratitude",
+        art: "diya",
+        heading: "सुनु सुत तोहि उरिन मैं नाहीं",
+        summaryHi: "प्रभु श्रीराम ने हनुमान जी को प्रेमपूर्वक अपने हृदय से लगा लिया और कहा कि वे हनुमान जी के उपकार से कभी उऋण नहीं हो सकते।",
+        summaryEn: "Embracing Hanuman warmly, Shri Rama proclaims that He can never repay the debt of Hanuman's devotion.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुनु सुत तोहि उरिन मैं नाहीं । देखेउँ करि बिचार मन माहीं ॥\nपुनि पुनि कपिहि चितव सुरत्राता । लोचन नीर पुलक अति गाता ॥",
+            hi: "हे पुत्र! मैंने मन में विचार कर देख लिया है कि मैं तुमसे कभी उऋण नहीं हो सकता। यह कहते हुए प्रभु बार-बार हनुमान जी को देखने लगे।",
+            en: "'Listen, son: I can never be free of my debt to you,' said the Lord, gazing at Hanuman with tears of joy."
+          },
+          {
+            type: "Doha 27",
+            isDoha: true,
+            deva: "सुनि प्रभु बचन बिलोकि मुख गात हरषि हनुमंत ।\nचरन परेउ प्रेमाकुल त्राहि त्राहि भगवंत ॥",
+            hi: "प्रभु के प्रेमपूर्ण वचन सुनकर हनुमान जी भावविभोर हो गए और चरणों में गिरकर बोले—हे भगवन्! मेरी रक्षा कीजिए।",
+            en: "Overwhelmed by the Lord's praise, Hanuman fell at His feet in pure humility."
+          }
+        ],
+        folio: "53–54"
+      },
+      {
+        label: "Doha 28 — Marching Toward the Ocean",
+        art: "flag",
+        heading: "लंका प्रस्थान का संकल्प",
+        summaryHi: "श्रीराम ने सुग्रीव को सेना तैयार करने का आदेश दिया। समस्त वानर और भालू सेना उत्साहपूर्वक दक्षिण समुद्र तट की ओर चल पड़ी।",
+        summaryEn: "Shri Rama directs Sugriva to marshal the army; filled with vigor, the vast host of vanaras and bears marches south to the ocean shore.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "अब बिलंबु केहि कारन कीजे । तुरत कपिन्ह कहुँ आयसु दीजे ॥\nकौतुक देखि सुमन बहु बरषी । नभ तें भवन चले सुर हरषी ॥",
+            hi: "श्रीराम ने कहा—अब किस कारण विलम्ब किया जाए? तुरंत वानरों को प्रस्थान की आज्ञा दो। देवताओं ने आकाश से फूल बरसाए।",
+            en: "'Why delay any longer?' asked Shri Rama. 'Give the command to march at once!' The gods showered blossoms from above."
+          },
+          {
+            type: "Doha 28",
+            isDoha: true,
+            deva: "कपिपति बेगि बोलाए आए जूथप जूथ ।\nनाना बरन अतुल बल बानर भालु बरूथ ॥",
+            hi: "वानरराज सुग्रीव के बुलाते ही अतुलनीय बल वाले वानरों और भालुओं के दल एकत्र हो गए।",
+            en: "At Sugriva's call, countless troops of mighty vanaras and bears gathered swiftly under the banner of dharma."
+          }
+        ],
+        folio: "55–56"
+      },
+      {
+        label: "Doha 29 — Camping at the Southern Shore",
+        art: "ocean",
+        heading: "दक्षिण समुद्र तट पर पड़ाव",
+        summaryHi: "विशाल सेना के साथ प्रभु श्रीराम दक्षिण समुद्र के किनारे पहुँचे और लंका पार जाने के उपाय पर मंत्रणा करने लगे।",
+        summaryEn: "Arriving at the southern shore with His vast army, Shri Rama sets camp and considers the crossing to Lanka.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जहँ तहँ गए कपि भालु अतीता । उतपत्तहिं बल अमित अनीता ॥\nप्रभु प्रताप उर धरि रघुराई । सिंधु तीर सब डेरा छाई ॥",
+            hi: "प्रभु श्रीराम के प्रताप को हृदय में धारण करके सारी वानर-भालू सेना ने समुद्र के तट पर अपना पड़ाव डाल दिया।",
+            en: "Sustained by Shri Rama's radiant presence, the entire army pitched camp along the vast southern coast."
+          },
+          {
+            type: "Doha 29",
+            isDoha: true,
+            deva: "चलेउ सिंधु तट आयो रामा । संग लषन सुग्रीव सुकामा ॥\nदेखि अपार जलधि रघुनाथा । करि बिचार मन समुझि अनाथा ॥",
+            hi: "अपार समुद्र को सामने देखकर श्रीराम ने विचारपूर्वक पार उतरने के मार्ग पर चर्चा प्रारंभ की।",
+            en: "Gazing upon the boundless ocean, Shri Rama initiated counsel on how to cross to Lanka."
+          }
+        ],
+        folio: "57–58"
+      },
+      {
+        label: "Doha 30 — Ravana's Council & Vibhishana",
+        art: "diya",
+        heading: "रावण की सभा में विभीषण का परामर्श",
+        summaryHi: "उधर लंका में श्रीराम की सेना के आगमन का समाचार सुनकर रावण ने मंत्रणा की, जहाँ विभीषण जी ने उसे माता सीता को लौटा देने की शुभ सलाह दी।",
+        summaryEn: "Meanwhile in Lanka, Ravana convenes his council; wise Vibhishana urges him to return Mata Sita respectfully and seek peace with Shri Rama.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुमिरि पवनसुत पावन नामू । अपने बस करि राखे रामू ॥\nमल्याचल पर्वत तें उतारे । तात बिभीषन बचन सुधारे ॥",
+            hi: "विभीषण जी ने रावण को धर्म का मार्ग समझाते हुए कहा—क्रोध, लोभ और अहंकार को त्यागकर प्रभु श्रीराम की शरण लो।",
+            en: "Vibhishana gently counseled Ravana to let go of pride and anger and take refuge in Shri Rama."
+          },
+          {
+            type: "Doha 30",
+            isDoha: true,
+            deva: "काम क्रोध मद लोभ सब नाथ नरक के पंथ ।\nसब परिहरि रघुबीरहि भजहु भजहिं जेहि संत ॥",
+            hi: "हे नाथ! काम, क्रोध, मद और लोभ—ये सब नरक के मार्ग हैं। इन सबको छोड़कर उन श्रीरघुवीर का भजन करो जिन्हें संत जन भजते हैं।",
+            en: "'Desire, anger, arrogance, and greed are the paths to ruin. Cast them aside and worship Shri Rama, revered by all sages.'"
+          }
+        ],
+        folio: "59–60"
+      },
+// --- Batch 4 (Dohas 31–40) ---
+{
+        label: "Doha 31 — Mandodari's Plea",
+        art: "diya",
+        heading: "मंदोदरी का समझाने का प्रयास",
+        summaryHi: "रावण की पटरानी मंदोदरी ने भी उसे समझाया कि श्रीराम साधारण मानव नहीं हैं; उनसे वैर त्यागकर माता सीता को ससम्मान लौटा दें।",
+        summaryEn: "Queen Mandodari joins Vibhishana in pleading with Ravana to recognize Shri Rama's divinity and return Mata Sita gracefully.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "नाथ बयरु कीजे ताही सों । बुधि बल सकिअ जीति जाही सों ॥\nतुम्हहि रघुपतिहि अंतर कैसा । खलु खद्योत दिनकरहि जैसा ॥",
+            hi: "मंदोदरी बोलीं—हे नाथ! वैर उसी से करना चाहिए जिससे बुद्धि और बल से जीता जा सके। आपमें और श्रीरघुनाथ जी में जुगनू और सूर्य जैसा अंतर है।",
+            en: "Mandodari said: 'Lord, contend only with one you can surpass. Between you and Shri Rama lies the gulf between a firefly and the blazing sun.'"
+          },
+          {
+            type: "Doha 31",
+            isDoha: true,
+            deva: "तासु बचन सुनि तेहिं उपजा रोषु अपार ।\nसभामहिं आइ बिभीषन पुनि कह नीति बिचार ॥",
+            hi: "हितकर वचन सुनकर रावण को अपार क्रोध आ गया। फिर भी सभा में विभीषण ने पुनः नीतिपूर्ण बात कही।",
+            en: "Hearing these wise words, Ravana bristled with anger; yet Vibhishana rose again in council to speak for dharma."
+          }
+        ],
+        folio: "61–62"
+      },
+      {
+        label: "Doha 32 — Malyavan's Counsel",
+        art: "lotus",
+        heading: "माल्यवान् का उपदेश",
+        summaryHi: "वृद्ध मंत्री माल्यवान् ने भी विभीषण का समर्थन किया, पर अहंकारी रावण ने किसी की शुभ सलाह नहीं मानी।",
+        summaryEn: "Elder minister Malyavan echoes Vibhishana's plea, urging peace, but Ravana's arrogance blinds him to good counsel.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "तासु भजन करि तजहु अभिमाना । जहँ सुमति तहँ संपति नाना ॥\nजहँ कुमति तहँ बिपति निदाना ॥",
+            hi: "जहाँ सुबुद्धि होती है, वहाँ अनेक प्रकार की संपत्ति और सुख रहते हैं; और जहाँ कुबुद्धि होती है, वहाँ अंत में विपत्ति ही आती है।",
+            en: "Where wisdom dwells, every prosperity abides; where folly rules, ruin inevitably follows."
+          },
+          {
+            type: "Doha 32",
+            isDoha: true,
+            deva: "बोलइ बिभीषन जोरि कर सुनु दससीस विचारि ।\nसती समान निज कुल भलाइ रघुपति चरन निहारि ॥",
+            hi: "विभीषण जी ने हाथ जोड़कर कहा—हे रावण! विचार करो, अपने कुल के कल्याण के लिए श्रीराम के चरणों की शरण लो।",
+            en: "Joining his palms, Vibhishana pleaded once more: 'Reflect, Ravana, and seek refuge at Shri Rama's feet for the sake of our lineage.'"
+          }
+        ],
+        folio: "63–64"
+      },
+      {
+        label: "Doha 33 — Ravana Kicks Vibhishana",
+        art: "gate",
+        heading: "रावण द्वारा विभीषण का तिरस्कार",
+        summaryHi: "सत्य सुनकर क्रोधित रावण ने अपने भाई विभीषण को लात मारी। विभीषण ने विनम्रता से कहा कि आप मेरे बड़े भाई हैं, फिर भी प्रभु श्रीराम का भजन ही कल्याणकारी है।",
+        summaryEn: "Enraged by the truth, Ravana strikes Vibhishana with his foot. Vibhishana endures it calmly, still wishing his brother well before leaving Lanka.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "अस कहि कीन्हेसि चरन प्रहारा । अनुज गहे पद बारहिं बारा ॥\nउमा संत कइ इहइ बड़ाई । मंद करत जो करइ भलाई ॥",
+            hi: "ऐसा कहकर रावण ने विभीषण को लात मारी, फिर भी छोटे भाई ने बार-बार उसके चरण पकड़े। संत का यही स्वभाव है कि वह अहित करने वाले का भी भला ही चाहता है।",
+            en: "Saying this, Ravana kicked him, yet Vibhishana repeatedly clasped his feet—such is the greatness of a saintly heart."
+          },
+          {
+            type: "Doha 33",
+            isDoha: true,
+            deva: "तुम्ह पितु सरिस भलेहिं मोहि मारा । रामु भजें हित नाथ तुम्हारा ॥\nसचिव संग लै नभ पथ गयऊ । सबहि सुनाइ कहत अस भयऊ ॥",
+            hi: "विभीषण ने कहा—आप पिता समान हैं, भला किया जो मारा; पर हे नाथ! आपका हित श्रीराम को भजने में ही है। यह कहकर वे आकाश मार्ग से चले गए।",
+            en: "'You are like a father to me,' said Vibhishana, 'yet your true good lies in worshiping Shri Rama.' So saying, he departed through the sky."
+          }
+        ],
+        folio: "65–66"
+      },
+      {
+        label: "Doha 34 — Vibhishana Leaves for Rama",
+        art: "ocean",
+        heading: "प्रभु की शरण में प्रस्थान",
+        summaryHi: "चार विश्वसनीय मंत्रियों सहित विभीषण जी श्रीराम के शिविर की ओर चले। वानरों ने उन्हें शत्रु का भाई जानकर रोका और सुग्रीव को सूचना दी।",
+        summaryEn: "With four faithful ministers, Vibhishana flies across the water to Shri Rama's camp. Vanara sentries halt him and inform Sugriva.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "रामु सत्यसंकल्प प्रभु सभा कालबस तोरि ।\nमैं रघुबीर सरन अब जाउँ देहु जनि खोरि ॥",
+            hi: "मैं अब सत्यसंकल्प प्रभु श्रीरघुवीर की शरण में जा रहा हूँ, मुझे दोष मत देना—यही कहकर विभीषण जी तट पर पहुँचे।",
+            en: "'I go now to take refuge in the Lord of unfailing vows,' declared Vibhishana as he approached the shore."
+          },
+          {
+            type: "Doha 34",
+            isDoha: true,
+            deva: "सुनु लंकेस सकल गुन तोरें । तातें तुम्ह अतिसय प्रिय मोरें ॥\nराम बचन सुनि बानर जूथा । सकल कहहिं जय कृपा बरूथा ॥",
+            hi: "जब विभीषण तट पर पहुँचे, तब सुग्रीव ने सावधानी बरतने की सलाह दी, पर प्रभु श्रीराम ने शरणागत वत्सल स्वभाव प्रकट किया।",
+            en: "While Sugriva counseled caution, Shri Rama revealed His timeless vow of granting fearless shelter."
+          }
+        ],
+        folio: "67–68"
+      },
+      {
+        label: "Doha 35 — Council on Refuge",
+        art: "flag",
+        heading: "सुग्रीव की आशंका एवं प्रभु का वचन",
+        summaryHi: "सुग्रीव ने संदेह जताया कि कहीं यह रावण का कोई गुप्तचर न हो। तब प्रभु श्रीराम ने स्पष्ट कहा कि जो एक बार भी मेरी शरण में आता है, उसे मैं अभयदान देता हूँ।",
+        summaryEn: "Sugriva suspects Vibhishana might be a spy, but Shri Rama firmly declares His eternal vow: whoever surrenders even once receives His protection.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सरनागत कहुँ जे तजहिं निज अनहित अनुमानि ।\nते नर पाँवर पापमय तिन्हहि बिलोकत हानि ॥",
+            hi: "जो लोग अपना अहित सोचकर शरणागत को त्याग देते हैं, वे अत्यंत पापी हैं—उन्हें देखना भी हानिकारक है।",
+            en: "Those who turn away a sincere supplicant fearing their own loss commit a grave fault."
+          },
+          {
+            type: "Doha 35",
+            isDoha: true,
+            deva: "कोटि बिप्र बध लागहिं जाहू । आएँ सरन तजउँ नहिं ताहू ॥\nसनमुख होइ जीव मोहि जबहीं । जन्म कोटि अघ नासहिं तबहीं ॥",
+            hi: "जैसे ही कोई जीव सच्चे मन से मेरे सम्मुख होता है, उसी क्षण उसके करोड़ों जन्मों के पाप नष्ट हो जाते हैं।",
+            en: "The very moment a soul turns wholeheartedly toward Me, the burdens of countless lifetimes dissolve."
+          }
+        ],
+        folio: "69–70"
+      },
+      {
+        label: "Doha 36 — Vow of Abhaya (Fearlessness)",
+        art: "diya",
+        heading: "अभयदान की महिमा",
+        summaryHi: "प्रभु श्रीराम ने घोषणा की—सकृदेव प्रपन्नाय... जो एक बार भी सच्चे हृदय से कहता है 'मैं तुम्हारा हूँ', उसे मैं समस्त प्राणियों से अभय कर देता हूँ।",
+        summaryEn: "Shri Rama reaffirms the universal promise of fearlessness to every seeker, asking Sugriva to bring Vibhishana forward with honor.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "निर्मल मन जन सो मोहि पावा । मोहि कपट छल छिद्र न भावा ॥\nसादर तेहि आगे करि बानर । चले जहाँ रघुपति करुनाकर ॥",
+            hi: "निर्मल मन वाला व्यक्ति ही मुझे प्राप्त करता है; मुझे कपट और छल पसंद नहीं। तब वानर आदरपूर्वक विभीषण को श्रीराम के पास ले गए।",
+            en: "Only the pure of heart find Me; deceit is not dear to Me. So the vanaras escorted Vibhishana respectfully before the Lord."
+          },
+          {
+            type: "Doha 36",
+            isDoha: true,
+            deva: "दूरिहि ते देखे द्वौ भ्राता । नयनानंद दान के दाता ॥\nबहुरि राम छबिधाम बिलोकी । रहेउ ठटुकि एकटक पल रोकी ॥",
+            hi: "विभीषण जी ने दूर से ही नेत्रों को आनंद देने वाले दोनों भाइयों को देखा और प्रभु की शोभा निहारते हुए एकटक खड़े रह गए।",
+            en: "Beholding both radiant brothers from afar, Vibhishana stood spellbound in reverence."
+          }
+        ],
+        folio: "71–72"
+      },
+      {
+        label: "Doha 37 — Vibhishana's Surrender",
+        art: "lotus",
+        heading: "विभीषण शरणागति स्तुति",
+        summaryHi: "विभीषण जी ने प्रभु श्रीराम के चरणों में साष्टांग प्रणाम किया और कहा कि जैसे ही आपके चरणों का आश्रय मिला, मेरे सभी ताप मिट गए।",
+        summaryEn: "Prostrating at Shri Rama's feet, Vibhishana offers a heartfelt hymn of surrender, feeling every sorrow melt away.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "नाथ दसानन कर मैं भ्राता । निसिचर बंस जनम सुरत्राता ॥\nसहज पापप्रिय तामस देहा । जथा उलूकहि तम पर नेहा ॥",
+            hi: "हे नाथ! मैं रावण का भाई हूँ और राक्षस कुल में जन्मा हूँ, फिर भी आपकी शरण में आया हूँ। मुझे अपने चरणों की भक्ति दीजिए।",
+            en: "'Lord, I am Ravana's brother, born among rakshasas—yet I seek Your refuge and unshakable devotion.'"
+          },
+          {
+            type: "Doha 37",
+            isDoha: true,
+            deva: "अब कृपाल निज भगति पावनी । देहु सदा सिव मन भावनी ॥\nएवमस्तु कहि प्रभु रनधीरा । मागा तुरत सिंधु कर नीरा ॥",
+            hi: "हे कृपालु! अब मुझे शिव जी के मन को प्रिय लगने वाली अपनी पावन भक्ति दीजिए। प्रभु ने 'एवमस्तु' कहकर तुरंत समुद्र का जल मँगाया।",
+            en: "'Grant me pure devotion dear to Lord Shiva.' Saying 'So be it,' Shri Rama immediately called for ocean water."
+          }
+        ],
+        folio: "73–74"
+      },
+      {
+        label: "Doha 38 — Vibhishana Crowned King of Lanka",
+        art: "crown",
+        heading: "विभीषण का लंका राजतिलक",
+        summaryHi: "युद्ध शुरू होने से पहले ही प्रभु श्रीराम ने समुद्र के जल से विभीषण जी का लंका के राजा के रूप में राजतिलक कर दिया।",
+        summaryEn: "Even before crossing the ocean, Shri Rama crowns Vibhishana as the righteous King of Lanka using sacred waters of the sea.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जद्यपि सखा तव इच्छा नाहीं । मोर दरसु अमोघ जग माहीं ॥\nअस कहि राम तिलक तेहि सारा । सुमन बृष्टि नभ भई अपारा ॥",
+            hi: "प्रभु बोले—हे सखा! यद्यपि तुम्हारी कोई इच्छा नहीं, पर मेरा दर्शन जगत में अमोघ है। यह कहकर उन्होंने विभीषण का राजतिलक कर दिया।",
+            en: "'Though you desire nothing,' smiled Shri Rama, 'My blessing never fails.' He anointed Vibhishana king as blossoms fell from the sky."
+          },
+          {
+            type: "Doha 38",
+            isDoha: true,
+            deva: "रावन क्रोध अनल निज स्वास समीर प्रचंड ।\nजरत बिभीषनु राखेउ दीन्हेउ राजु अखंड ॥",
+            hi: "रावण की क्रोध-अग्नि में जलते हुए विभीषण की प्रभु ने रक्षा की और उन्हें अखंड राज्य प्रदान किया।",
+            en: "Shielding Vibhishana from Ravana's fiery wrath, the Lord bestowed upon him an enduring kingdom."
+          }
+        ],
+        folio: "75–76"
+      },
+      {
+        label: "Doha 39 — Counsel to Cross the Sea",
+        art: "ocean",
+        heading: "समुद्र पार करने की मंत्रणा",
+        summaryHi: "राजतिलक के बाद प्रभु श्रीराम ने सुग्रीव और विभीषण से पूछा कि इस अपार समुद्र को पार करने का सबसे उत्तम उपाय क्या है।",
+        summaryEn: "With Vibhishana crowned, Shri Rama asks Sugriva and Vibhishana for counsel on how best to cross the vast southern ocean.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुनहु सखा कह कृपानिधाना । जेहिं जय होइ सो स्यंदन आना ॥\nसुनु लंकेस सकल गुन तोरें । अब कहु सिंधु तरिअ केहि मोरें ॥",
+            hi: "कृपानिधान श्रीराम ने कहा—हे सखा! अब उपाय बताओ कि इस विशाल समुद्र को सेना सहित किस प्रकार पार किया जाए।",
+            en: "Shri Rama inquired gently: 'Tell me, dear friends, how shall our army cross this boundless sea?'"
+          },
+          {
+            type: "Doha 39",
+            isDoha: true,
+            deva: "नाथ नील नल कपि द्वौ भाई । लरिकाईं रिषि आसिष पाई ॥\nतिन्ह के परस किएँ गिरि भारे । तरिहहिं जलधि प्रताप तुम्हारे ॥",
+            hi: "जाम्बवान् और विभीषण ने बताया कि समुद्र से प्रार्थना की जाए और नल-नील के माध्यम से सेतु निर्माण का मार्ग अपनाया जाए।",
+            en: "Vibhishana advised first appealing respectfully to the ocean deity for a passage across."
+          }
+        ],
+        folio: "77–78"
+      },
+      {
+        label: "Doha 40 — Rama Appeals to the Ocean",
+        art: "ocean",
+        heading: "समुद्र से विनय प्रार्थना",
+        summaryHi: "विभीषण की सलाह मानकर प्रभु श्रीराम कुश के आसन पर बैठ गए और तीन दिन तक अत्यंत विनम्रता से समुद्र से मार्ग माँगते रहे।",
+        summaryEn: "Accepting Vibhishana's counsel, Shri Rama sits calmly upon a mat of kusha grass and appeals peacefully to the ocean for three days.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "प्रभु तुम्हार कुलगुर जलधि कहिहि उपाय बिचारि ।\nबिनु प्रयास सागर तरिहि सकल भालु कपि धारि ॥",
+            hi: "विभीषण जी ने कहा—समुद्र आपके कुल के पूर्वज हैं; वे विचार कर उपाय बताएँगे जिससे सेना बिना कठिनाई के पार उतर जाएगी।",
+            en: "'The ocean is revered by your ancestors,' said Vibhishana. 'He will surely reveal a way for the army to cross effortlessly.'"
+          },
+          {
+            type: "Doha 40",
+            isDoha: true,
+            deva: "अस कहि प्रभु बिहसे बहुरि बैठे कुस बिछाइ ।\nसिंधु बिनय करि माँगहीं पंथ जोरि कर जाइ ॥",
+            hi: "यह कहकर प्रभु मुस्कुराए और कुश बिछाकर तीन दिन तक हाथ जोड़कर समुद्र से मार्ग की विनय करने लगे।",
+            en: "Smiling gently, Shri Rama spread kusha grass on the shore and spent three days peacefully entreating the ocean."
+          }
+        ],
+        folio: "79–80"
+      },
+// --- Batch 5 (Dohas 41–50) ---
+{
+        label: "Doha 41 — Three Days of Appeal",
+        art: "ocean",
+        heading: "समुद्र की उपेक्षा एवं प्रभु का धैर्य",
+        summaryHi: "प्रभु श्रीराम तीन दिन तक समुद्र के किनारे विनम्रतापूर्वक मार्ग माँगते रहे, पर समुद्र अपने जड़ स्वभाव के कारण प्रकट नहीं हुआ।",
+        summaryEn: "For three days Shri Rama patiently appeals to the ocean for safe passage, yet the ocean remains unmoved in silence.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "इहाँ राम जसि जुगुति बनाई । सुनहु उमा सो कथा सुहाई ॥\nलछिमन बान सरासन आनू । सोषौं बारिधि बिसिख कृसानू ॥",
+            hi: "तीन दिन बीतने पर भी जब समुद्र ने विनय नहीं मानी, तब श्रीराम ने लक्ष्मण से कहा—मेरा धनुष और बाण लाओ, मैं अग्निबाण से समुद्र को सुखा दूँ।",
+            en: "After three days of unheeded appeals, Shri Rama called to Lakshmana: 'Bring My bow and arrows; I shall dry this ocean with a fiery shaft.'"
+          },
+          {
+            type: "Doha 41",
+            isDoha: true,
+            deva: "बिनय न मानत जलधि जड़ गए तीन दिन बीति ।\nबोले राम सकोप तब भय बिनु होइ न प्रीति ॥",
+            hi: "जड़ समुद्र विनय नहीं मानता और तीन दिन बीत गए। तब श्रीराम क्रोधित होकर बोले—बिना भय के प्रीति नहीं होती।",
+            en: "'Three days have passed and the stubborn ocean heeds no entreaty; without awe, there is no respect.'"
+          }
+        ],
+        folio: "81–82"
+      },
+      {
+        label: "Doha 42 — The Fiery Arrow",
+        art: "bow",
+        heading: "अग्निबाण संधान एवं समुद्र का भय",
+        summaryHi: "प्रभु श्रीराम के धनुष पर बाण चढ़ाते ही समुद्र का जल खौल उठा और उसके भीतर रहने वाले समस्त जीव व्याकुल हो गए।",
+        summaryEn: "As Shri Rama fits a blazing arrow to His bowstring, the ocean waves surge with heat and all sea creatures tremble.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सठ सन बिनय कुटिल सन प्रीती । सहज कृपन सन सुंदर नीती ॥\nअस कहि रघुपति चाप चढ़ावा । यह मत लछिमन के मन भावा ॥",
+            hi: "मूर्ख से विनय, कुटिल से प्रीति और कृपण को नीति सिखाना व्यर्थ है—ऐसा कहकर श्रीराम ने धनुष चढ़ाया, जो लक्ष्मण जी को बहुत भाया।",
+            en: "'Entreaty with the stubborn is in vain.' As Shri Rama strung His bow, Lakshmana nodded in approval."
+          },
+          {
+            type: "Doha 42",
+            isDoha: true,
+            deva: "संधानेउ प्रभु बिसिख कराला । उठी उदधि उर अंतर ज्वाला ॥\nमकर उरग झष गन अकुलाने । जरत जंतु जलनिधि जब जाने ॥",
+            hi: "प्रभु के भयंकर बाण संधान करते ही समुद्र के हृदय में ज्वाला उठने लगी और मगर, सर्प व मछलियाँ व्याकुल हो उठे।",
+            en: "The Lord raised His dreadful arrow; flames surged beneath the waves and the ocean dwellers cried out in distress."
+          }
+        ],
+        folio: "83–84"
+      },
+      {
+        label: "Doha 43 — Ocean Deity Surrenders",
+        art: "ocean",
+        heading: "समुद्र का प्रकट होकर क्षमा माँगना",
+        summaryHi: "समुद्र ब्राह्मण का वेश धारण कर रत्नों से भरा सोने का थाल लिए आया और भयभीत होकर प्रभु श्रीराम के चरणों में गिर पड़ा।",
+        summaryEn: "Taking humble form with a golden platter of gems, the ocean deity rushes out and bows in apology at Shri Rama's feet.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कनक थार भरि मनि गन नाना । बिप्र रूप आयउ तजि माना ॥\nकाटेहिं पइ कदरी फरइ कोटि जतन कोउ सींच ॥",
+            hi: "अभिमान त्यागकर समुद्र ब्राह्मण रूप में नाना मणियों का थाल लेकर आया और प्रभु से क्षमा याचना करने लगा।",
+            en: "Laying aside his pride, the ocean appeared humbly bearing jewels and implored the Lord's forgiveness."
+          },
+          {
+            type: "Doha 43",
+            isDoha: true,
+            deva: "नाथ नील नल कपि द्वौ भाई । लरिकाईं रिषि आसिष पाई ॥\nतिन्ह के परस किएँ गिरि भारे । तरिहहिं जलधि प्रताप तुम्हारे ॥",
+            hi: "समुद्र ने उपाय बताया—हे नाथ! नल और नील नामक दो वानर भाइयों को बचपन में ऋषि का आशीर्वाद मिला है; आपके प्रताप से उनके स्पर्श मात्र से भारी पर्वत भी जल पर तैर जाएँगे।",
+            en: "'Lord, the brothers Nala and Nila were blessed in childhood: by Your grace, even heavy boulders they touch will float upon my waters.'"
+          }
+        ],
+        folio: "85–86"
+      },
+      {
+        label: "Doha 44 — Secret of Shuka & Sarana",
+        art: "flag",
+        heading: "रावण के गुप्तचर शुक और सारण",
+        summaryHi: "रावण ने वानर सेना का बल देखने के लिए अपने मंत्री शुक को वानर वेश में भेजा, जिसे वानरों ने तुरंत पहचान कर पकड़ लिया।",
+        summaryEn: "Ravana dispatches spies disguised as vanaras to gauge Shri Rama's army, but they are swiftly discovered and brought before the camp.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कह सुक नाथ सत्य सब बानी । समुझहु छाड़ि प्रकृति अभिमानी ॥\nसुनहु बचन मम परिहरि क्रोधा । नाथ राम सन तजहु बिरोधा ॥",
+            hi: "छूटकर लंका लौटे शुक ने रावण से सत्य कहा—हे नाथ! अभिमान छोड़कर श्रीराम से विरोध त्याग दो।",
+            en: "Returning safely to Lanka, Shuka urged Ravana: 'Heed my truth, abandon pride, and cease your hostility toward Shri Rama.'"
+          },
+          {
+            type: "Doha 44",
+            isDoha: true,
+            deva: "इहाँ सेतु बाँधत कपि भालु । करहिं जतन मन हरष बिसालु ॥\nराम कृपाँ अब तरिहहिं सागरा । चलहिं लंक सब अति उजागरा ॥",
+            hi: "प्रभु श्रीराम की कृपा से अब सारी वानर-भालू सेना उत्साहपूर्वक समुद्र पार जाने के लिए तैयार हो गई।",
+            en: "Filled with renewed joy and devotion, the entire army prepared to construct the bridge across the sea."
+          }
+        ],
+        folio: "87–88"
+      },
+      {
+        label: "Doha 45 — Shuka Returns to Lanka",
+        art: "gate",
+        heading: "दूत शुक का रावण को उपदेश",
+        summaryHi: "हनुमान जी और प्रभु श्रीराम के प्रताप का साक्षात् दर्शन कर चुका शुक रावण की सभा में लौटकर सच्चा वर्णन करता है।",
+        summaryEn: "Having witnessed Shri Rama's compassion and might firsthand, Shuka returns to Lanka and speaks candidly in Ravana's court.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "रिपु बल धरम बिचारि अब कीजहु संधि सुजान ।\nनाहिं त लंक उजारि सब करिहहिं राम पयान ॥",
+            hi: "शुक ने समझाया—विवेक से संधि कर लो, अन्यथा श्रीराम समस्त लंका का नाश कर देंगे।",
+            en: "'Choose peace wisely,' Shuka advised, 'for no force can withstand the righteousness of Shri Rama.'"
+          },
+          {
+            type: "Doha 45",
+            isDoha: true,
+            deva: "अस कहि कीन्हेसि चरन प्रनामू । रावन मन क्रोध अति कामू ॥\nसठ सब बिभीषन कीन्हा काजा । अस कहि मारत खल बिरजा ॥",
+            hi: "सत्य सुनकर रावण पुनः क्रोधित हो उठा, पर धर्म का सत्य अटल रहा।",
+            en: "Ravana flared with anger at the candid report, yet truth remained unshaken."
+          }
+        ],
+        folio: "89–90"
+      },
+      {
+        label: "Doha 46 — Glory of Shri Rama's Name",
+        art: "diya",
+        heading: "श्रीराम नाम एवं शरणागति महिमा",
+        summaryHi: "प्रभु की शरण में आए भक्त निर्भय हो जाते हैं—सुन्दरकाण्ड का प्रत्येक प्रसंग यही अमूल्य सत्य प्रकाशित करता है।",
+        summaryEn: "Every episode of Sundar Kanda illuminates the same timeless truth: unwavering trust in Shri Rama turns fear into fearlessness.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सकल सुमंगल दायक रघुनायक गुन गान ।\nसादर सुनहिं ते तरहिं भव सिंधु बिना जलजान ॥",
+            hi: "श्रीरघुनाथ जी के गुणों का गान समस्त मंगलों को देने वाला है। जो आदरपूर्वक इसे सुनते हैं, वे बिना जहाज के ही भवसागर तर जाते हैं।",
+            en: "Singing the glories of Shri Rama bestows every auspiciousness; those who listen with reverence cross the ocean of worldly sorrow effortlessly."
+          },
+          {
+            type: "Doha 46",
+            isDoha: true,
+            deva: "बिनु सतसंग बिबेक न होई । राम कृपा बिनु सुलभ न सोई ॥\nसतसंगत मुद मंगल मूला । सोइ फल सिधि सब साधन फूला ॥",
+            hi: "सत्संग के बिना विवेक नहीं होता और श्रीराम की कृपा के बिना सत्संग सुलभ नहीं। सत्संग ही समस्त आनंद और मंगल की जड़ है।",
+            en: "Without noble company there is no discernment, and noble company is attained only through grace."
+          }
+        ],
+        folio: "91–92"
+      },
+      {
+        label: "Doha 47 — Blessings on the Fleet",
+        art: "flag",
+        heading: "वानर सेना में उत्साह एवं समन्वय",
+        summaryHi: "समुद्र तट पर नल और नील सेतु निर्माण के लिए शिलाएँ एकत्र करने लगे और समस्त सेना 'जय श्रीराम' के जयघोष से गूँज उठी।",
+        summaryEn: "With Nala and Nila leading the effort, the vanara host gathers boulders along the shore as cries of 'Jai Shri Rama' echo across the waves.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "कपि भालू सब हरषे गावहिं राम गुन ग्राम ।\nलगे लान गिरि पादप सुमिरि सुमिरि प्रभु नाम ॥",
+            hi: "सभी वानर और भालू अत्यंत हर्षित होकर प्रभु के नाम का स्मरण करते हुए पर्वत और शिलाएँ लाने लगे।",
+            en: "Rejoicing deeply, every vanara and bear carried stones and timber while chanting Shri Rama's sacred name."
+          },
+          {
+            type: "Doha 47",
+            isDoha: true,
+            deva: "जहँ लगि कपिन्ह कहत प्रभु लीला । सुनत मनहिं सुख अतिशय सीला ॥\nएहि बिधि सेतु आरंभ भा अति सुंदर सुभ काल ॥",
+            hi: "इस प्रकार अत्यंत शुभ मुहूर्त में समुद्र पर सेतु बंध का मंगलमय कार्य प्रारंभ हुआ।",
+            en: "Thus, in an auspicious hour, the wondrous bridge across the ocean began to take shape."
+          }
+        ],
+        folio: "93–94"
+      },
+      {
+        label: "Doha 48 — Unity of Devotion & Action",
+        art: "lotus",
+        heading: "भक्ति और कर्म का संगम",
+        summaryHi: "जब भक्ति, अनुशासन और निस्वार्थ सेवा एक साथ जुड़ते हैं, तो असंभव दिखने वाला समुद्र पार करना भी सहज हो जाता है।",
+        summaryEn: "When devotion, discipline, and selfless teamwork unite, even an impassable ocean becomes a highway for dharma.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सोइ जानइ जेहि देहु जनाई । जानत तुम्हहि तुम्हइ होइ जाई ॥\nतुम्हरिहि कृपाँ तुम्हहि रघुनंदन । जानहिं भगत भगत उर चंदन ॥",
+            hi: "हे रघुनन्दन! आपकी कृपा से ही आपके भक्त आपको जान पाते हैं। आप भक्तों के हृदय को शीतल करने वाले चंदन समान हैं।",
+            en: "Only by Your grace do devotees truly know You, O Lord, soothing to the heart like cool sandalwood."
+          },
+          {
+            type: "Doha 48",
+            isDoha: true,
+            deva: "राम नाम मनि दीप धरु जीह देहरीं द्वार ।\nतुलसी भीतर बाहेरहुँ जौं चाहसि उजिआर ॥",
+            hi: "यदि भीतर और बाहर दोनों ओर प्रकाश चाहते हो, तो जीभ रूपी देहली के द्वार पर राम-नाम रूपी मणि-दीपक को धारण करो।",
+            en: "Place the jewel-lamp of Shri Rama's name upon the threshold of your tongue to illuminate both within and without."
+          }
+        ],
+        folio: "95–96"
+      },
+      {
+        label: "Doha 49 — Steadfastness of Dharma",
+        art: "diya",
+        heading: "धर्म की अडिग विजय",
+        summaryHi: "अहंकार चाहे कितना भी विशाल क्यों न हो, सत्य और विनम्रता के समक्ष वह टिक नहीं सकता।",
+        summaryEn: "No matter how towering arrogance may seem, it cannot endure before quiet truth, humility, and righteousness.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जासु कृपाँ पंगु गिरि लंघै । अंधे कहुँ सब कछु दरसाई ॥\nबहिरो सुनै मूक पुनि बोलै । रंक चलै सिर छत्र धराई ॥",
+            hi: "जिनकी कृपा से पंगु पर्वत लाँघ जाता है और अंधे को सब कुछ दिखाई देता है, वही प्रभु श्रीराम सदा रक्षक हैं।",
+            en: "By whose grace the lame cross mountains and the blind behold all—that merciful Lord forever protects His own."
+          },
+          {
+            type: "Doha 49",
+            isDoha: true,
+            deva: "एक बार जनु नाम उचारै । सहजहिं भवसागर सो पारै ॥\nतुलसीदास सब संकट हरई । सुमिरत राम नाम सुख करई ॥",
+            hi: "सच्चे मन से एक बार भी प्रभु नाम का स्मरण सभी संकटों को हर लेता है और परम सुख देता है।",
+            en: "Even a single sincere remembrance of the Lord's name dispels every sorrow and awakens peace."
+          }
+        ],
+        folio: "97–98"
+      },
+      {
+        label: "Doha 50 — Closing of Batch 5",
+        art: "lotus",
+        heading: "पाँचवें सोपान की दिव्य प्रगति",
+        summaryHi: "पचासवें दोहे तक समुद्र से मार्ग प्राप्ति और सेतु-संकल्प पूर्ण होता है। अब अंतिम भाग (दोहे 51–60) में सुन्दरकाण्ड की फलश्रुति और समापन है।",
+        summaryEn: "By Doha 50, the ocean has yielded its secret and the crossing is assured. The final batch (Dohas 51–60) brings Sundar Kanda to its auspicious close.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "मंगल भवन अमंगल हारी । द्रवहु सो दसरथ अजिर बिहारी ॥\nदीन दयाल बिरिदु संभारी । हरहु नाथ मम संकट भारी ॥",
+            hi: "मंगल के धाम और अमंगलों को हरने वाले प्रभु श्रीराम, दीनदयालु अपने स्वभाव को स्मरण कर हमारे सभी भारी संकटों को हर लीजिए।",
+            en: "Abode of auspiciousness and remover of every misfortune, merciful Lord, lift all heavy burdens from our hearts."
+          },
+          {
+            type: "Doha 50",
+            isDoha: true,
+            deva: "इति श्रीमद्रामचरितमानसे सकलकलिकलुषविध्वंसने पञ्चमः सोपानः ॥\nजय श्रीराम । जय हनुमान ॥",
+            hi: "बोलिए सियावर रामचन्द्र की जय! पवनसुत हनुमान की जय!",
+            en: "Victory to Sita-Rama! Victory to Hanuman!"
+          }
+        ],
+        folio: "99–100"
+      },
+// --- Batch 6 (Dohas 51–60) ---
+{
+        label: "Doha 51 — Capturing the Spies",
+        art: "flag",
+        heading: "शुक का बंधन एवं दया",
+        summaryHi: "रावण द्वारा भेजे गए गुप्तचर शुक और सारण को वानर सेना ने पकड़ लिया और दंड देने लगे, पर लक्ष्मण जी ने करुणा दिखाते हुए उन्हें मुक्त कर दिया।",
+        summaryEn: "The vanaras capture Ravana's spies disguised in their ranks, yet Lakshmana shows noble restraint and sends them back safely with a letter for Ravana.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुनु रावन दूतन्ह कर जाना । राम कृपालु किएउ सन्मना ॥\nलछिमन पाती दीन्हि लिखाई । बाँचहु सठ मम बचन सुहाई ॥",
+            hi: "लक्ष्मण जी ने रावण को पत्र लिखकर शुक को दे दिया और कहा—अभिमान छोड़कर माता सीता को लौटा दो, अन्यथा युद्ध में कुल सहित नष्ट हो जाओगे।",
+            en: "Lakshmana handed a firm letter to the spies warning Ravana to return Mata Sita or face inevitable defeat."
+          },
+          {
+            type: "Doha 51",
+            isDoha: true,
+            deva: "तुरत नाइ लछिमन पद माथा । चले दूत बरनत गुन गाथा ॥\nकहत राम जसु लंकाँ आए । रावन चरन सीस तिन्ह नाए ॥",
+            hi: "लक्ष्मण जी के चरणों में शीश नवाकर दूत श्रीराम के गुणों का गान करते हुए लंका लौटे और रावण को प्रणाम किया।",
+            en: "Bowing at Lakshmana's feet, the envoys returned to Lanka singing Shri Rama's glories and bowed before Ravana."
+          }
+        ],
+        folio: "101–102"
+      },
+      {
+        label: "Doha 52 — Delivering Lakshmana's Letter",
+        art: "gate",
+        heading: "लक्ष्मण जी की पाती एवं रावण का क्रोध",
+        summaryHi: "रावण ने उपहासपूर्वक पत्र पढ़ा, पर मन ही मन वह श्रीराम की शक्ति और सेना के आगमन से चिंतित हो उठा।",
+        summaryEn: "Ravana scoffs aloud as he reads Lakshmana's letter, though inward dread begins to stir at Shri Rama's approaching host.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "बिहसि बाम कर लीन्ही रावन । सचिव बोलि सठ लाग बचावन ॥\nबातन्ह मनहि रिझाइ सठ जनि घालसि कुल खीस ॥",
+            hi: "रावण ने हँसकर बाएँ हाथ से पत्र लिया और मंत्रियों को बुलाकर उसे पढ़वाया। शुक ने कहा—केवल बातों से मन को बहलाकर कुल का नाश मत कीजिए।",
+            en: "Ravana mocked the letter with his left hand; Shuka earnestly pleaded not to gamble the entire kingdom on pride."
+          },
+          {
+            type: "Doha 52",
+            isDoha: true,
+            deva: "राम बिरोध न उबरसि सरन बिष्णु अज ईस ।\nकी तजि मान अनुज इव प्रभु पद पंकज भृंग ॥",
+            hi: "श्रीराम से विरोध करके कोई भी रक्षा नहीं कर सकता; या तो विभीषण की तरह अभिमान त्यागकर प्रभु के चरणों का भौंरा बन जाओ।",
+            en: "'No one escapes hostility toward Shri Rama. Abandon pride like your brother Vibhishana and become a devotee at His feet.'"
+          }
+        ],
+        folio: "103–104"
+      },
+      {
+        label: "Doha 53 — Praise of Shuka's Candor",
+        art: "diya",
+        heading: "सत्यवक्ता दूत की निर्भयता",
+        summaryHi: "क्रोधित रावण की सभा में भी शुक ने श्रीराम के प्रताप और विभीषण के सद्मार्ग का निर्भय होकर समर्थन किया।",
+        summaryEn: "Even amidst Ravana's wrathful court, Shuka remains fearless in praising Shri Rama's righteousness and Vibhishana's wisdom.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सुनत बिहसि बोला दससीसा । अंग भंग करि पठइअ कीसा ॥\nकपि के ममता पूँछ पर सबहि कहउँ समुझाइ ॥",
+            hi: "सत्य वचन सुनकर रावण को क्रोध आया, पर दूत ने निर्भय होकर कहा—प्रभु श्रीराम की शरण ही एकमात्र कल्याण का मार्ग है।",
+            en: "Though Ravana bristled with anger, the messenger stood resolute, testifying that refuge in Shri Rama is the sole path to peace."
+          },
+          {
+            type: "Doha 53",
+            isDoha: true,
+            deva: "अस कहि चला बिभीषनु जहाँ कृपासिंधु रघुराइ ।\nताहि मिलत मन हरष अति सब संताप नसाइ ॥",
+            hi: "प्रभु श्रीराम के चरणों में ही परम शान्ति और सब संतापों का अंत है।",
+            en: "At Shri Rama's feet alone dwell lasting peace and freedom from all sorrow."
+          }
+        ],
+        folio: "105–106"
+      },
+      {
+        label: "Doha 54 — The Bridge Across the Ocean",
+        art: "ocean",
+        heading: "नल–नील द्वारा सेतु निर्माण",
+        summaryHi: "समुद्र के बताए अनुसार नल और नील के स्पर्श से भारी पर्वत और शिलाएँ जल पर तैरने लगीं और अद्भुत रामसेतु तैयार होने लगा।",
+        summaryEn: "Following the ocean's guidance, stones touched by Nala and Nila float effortlessly upon the waves as the legendary Ram Setu takes shape.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "सिंधु बचन सुनि राम सचिव बोलि प्रभु अस कहेउ ।\nअब बिलंबु केहि काज करहु सेतु तैयार झट ॥",
+            hi: "समुद्र के वचन सुनकर प्रभु श्रीराम ने सभी सेनानायकों को बुलाया और शीघ्र सेतु निर्माण आरंभ करने का आदेश दिया।",
+            en: "Heeding the ocean deity's advice, Shri Rama called His commanders to begin building the bridge without delay."
+          },
+          {
+            type: "Doha 54",
+            isDoha: true,
+            deva: "नाथ नील नल कपि द्वौ भाई । लरिकाईं रिषि आसिष पाई ॥\nतिन्ह के परस किएँ गिरि भारे । तरिहहिं जलधि प्रताप तुम्हारे ॥",
+            hi: "आपके प्रताप से नल और नील के स्पर्श मात्र से भारी पर्वत और शिलाएँ भी जल पर तैरकर सेतु बन जाएँगी।",
+            en: "'By Your grace, even mighty mountains touched by Nala and Nila will float upon the sea to form the bridge.'"
+          }
+        ],
+        folio: "107–108"
+      },
+      {
+        label: "Doha 55 — Shiva Consecration (Rameshwaram)",
+        art: "lotus",
+        heading: "सेतु बंध एवं श्रीरामेश्वर स्थापना",
+        summaryHi: "सेतु बंध के शुभ अवसर पर प्रभु श्रीराम ने समुद्र तट पर भगवान शिव की स्थापना और पूजन कर जगत को भक्ति और मर्यादा का संदेश दिया।",
+        summaryEn: "At the bridgehead, Shri Rama installs and worships Lord Shiva as Rameshwaram, exemplifying mutual reverence between Hari and Hara.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "लिंग थापि बिधिवत करि पूजा । सिव समान प्रिय मोहि न दूजा ॥\nसिव द्रोही मम भगत कहावा । सो नर सपनेहुँ मोहि न पावा ॥",
+            hi: "श्रीराम ने कहा—भगवान शिव के समान मुझे दूसरा कोई प्रिय नहीं। जो शिव से द्रोह रखकर मेरा भक्त कहलाता है, वह स्वप्न में भी मुझे प्राप्त नहीं कर सकता।",
+            en: "'None is dearer to Me than Lord Shiva,' declared Shri Rama. 'One who opposes Shiva can never attain Me even in a dream.'"
+          },
+          {
+            type: "Doha 55",
+            isDoha: true,
+            deva: "संकर प्रिय मम द्रोही सिव द्रोही मम दास ।\nते नर करहिं कलप भरि घोर नरक महुँ बास ॥",
+            hi: "हरि और हर में भेद करने वाला सुख नहीं पाता; दोनों की समान भक्ति ही कल्याणकारी है।",
+            en: "Harmonious devotion to both Hari and Hara is the surest path to spiritual fulfillment."
+          }
+        ],
+        folio: "109–110"
+      },
+      {
+        label: "Doha 56 — Crossing to Lanka",
+        art: "ocean",
+        heading: "रामसेतु से लंका पारगमन",
+        summaryHi: "जय श्रीराम के जयघोष के साथ समस्त वानर और भालू सेना सुदृढ़ रामसेतु पर चलकर समुद्र पार लंका की भूमि पर उतर गई।",
+        summaryEn: "With triumphant cries of 'Jai Shri Rama,' the entire army crosses the sacred Ram Setu and sets foot upon the shores of Lanka.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "चले सकल कपि सेतु पर हर्ष अपार अपार ।\nजय रघुबीर कृपालु की गूँजे चारों द्वार ॥",
+            hi: "अपार हर्ष से भरे सभी वानर और भालू 'जय श्रीरघुवीर' का उद्घोष करते हुए सेतु पार करके लंका तट पर पहुँच गए।",
+            en: "Filled with boundless joy, the vanaras and bears marched across the bridge echoing the name of Shri Rama."
+          },
+          {
+            type: "Doha 56",
+            isDoha: true,
+            deva: "सुमिरि सकल सुर मुनि गन प्रभु उतरें सुबेल ।\nदेखेउ कपि भालू सहित लंका नगर सुमेल ॥",
+            hi: "समस्त देवताओं और मुनियों का स्मरण कर प्रभु श्रीराम सुवेल पर्वत पर पहुँचे और लंका नगरी को देखा।",
+            en: "Ascending Mount Suvela with His companions, Shri Rama gazed upon the golden city of Lanka."
+          }
+        ],
+        folio: "111–112"
+      },
+      {
+        label: "Doha 57 — The Five Qualities of Grace",
+        art: "diya",
+        heading: "प्रभु कृपा के पाँच लक्षण",
+        summaryHi: "सुन्दरकाण्ड सिखाता है कि जहाँ विनम्रता, सत्य, धैर्य, सेवा और श्रीराम के प्रति अनन्य विश्वास होता है, वहाँ विजय निश्चित होती है।",
+        summaryEn: "Sundar Kanda reveals that wherever humility, truth, patience, selfless service, and faith unite, victory naturally follows.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "बिनय न मानत जलधि जड़ सोई प्रभु कृपालु ।\nजेहिं सरनागत रक्षा करी सोइ दीनदयालु ॥",
+            hi: "जो प्रभु दीनदयालु हैं, शरणागत की रक्षा करते हैं और धर्म की मर्यादा बनाए रखते हैं, वही हमारे नित्य आराध्य हैं।",
+            en: "The compassionate Lord who protects the humble and upholds dharma is our eternal refuge."
+          },
+          {
+            type: "Doha 57",
+            isDoha: true,
+            deva: "सकल सुमंगल दायक रघुनायक गुन गान ।\nसादर सुनहिं ते तरहिं भव सिंधु बिना जलजान ॥",
+            hi: "श्रीरघुनाथ जी के गुणों का आदरपूर्वक गान और श्रवण भवसागर को पार करने की सबसे सरल नौका है।",
+            en: "Listening with reverence to Shri Rama's glories carries one effortlessly across life's stormy seas."
+          }
+        ],
+        folio: "113–114"
+      },
+      {
+        label: "Doha 58 — Phalashruti (Fruit of Reading)",
+        art: "lotus",
+        heading: "सुन्दरकाण्ड पाठ की फलश्रुति",
+        summaryHi: "नियमित रूप से सुन्दरकाण्ड का पाठ या श्रवण करने से मन में शांति, घर में सुख-समृद्धि, निर्भयता और प्रभु की स्थिर भक्ति प्राप्त होती है।",
+        summaryEn: "Regularly reading or listening to Sundar Kanda brings mental clarity, peace in the household, courage, and steady devotion.",
+        verses: [
+          {
+            type: "Chaupai",
+            deva: "जो यह पढ़ै सुनै चित लाई । सो सब सिद्धिमय सुख पाई ॥\nराम चरन रति उपजै भारी । हरहिं सकल कलि कलुष अपारी ॥",
+            hi: "जो भी इसे एकाग्र चित्त से पढ़ता या सुनता है, उसे सिद्धि, सुख और श्रीराम के चरणों में गहरी भक्ति प्राप्त होती है।",
+            en: "Whoever reads or listens with a focused heart attains peace, inner strength, and enduring devotion to Shri Rama."
+          },
+          {
+            type: "Doha 58",
+            isDoha: true,
+            deva: "मंगल भवन अमंगल हारी । द्रवहु सो दसरथ अजिर बिहारी ॥\nदीन दयाल बिरिदु संभारी । हरहु नाथ मम संकट भारी ॥",
+            hi: "मंगल के भवन और अमंगलों के नाशक प्रभु श्रीराम हमारे सभी संकट दूर करें।",
+            en: "Abode of auspiciousness and dispeller of adversity, lift every heavy burden from our lives."
+          }
+        ],
+        folio: "115–116"
+      },
+      {
+        label: "Doha 59 — Closing Prayer to Hanuman Ji",
+        art: "bow",
+        heading: "पवनपुत्र हनुमान जी की वंदना",
+        summaryHi: "अतुलित बल के धाम, स्वर्ण पर्वत के समान कांतिमान, ज्ञानियों में अग्रगण्य और श्रीराम के प्रिय दूत हनुमान जी को बारम्बार प्रणाम है।",
+        summaryEn: "Salutations again and again to Shri Hanuman—abode of immeasurable strength, radiant as a golden peak, foremost among the wise.",
+        verses: [
+          {
+            type: "Shloka",
+            deva: "अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम् ।\nसकलगुणनिधानं वानराणामधीशं रघुपतिप्रियभक्तं वातजातं नमामि ॥",
+            hi: "अतुलनीय बल के धाम, सोने के पर्वत जैसी कान्ति वाले शरीर, दैत्य रूपी वन को जलाने के लिए अग्नि रूप, ज्ञानियों में अग्रगण्य और श्रीराम के परम भक्त पवनपुत्र हनुमान जी को नमस्कार है।",
+            en: "I bow to Hanuman, the son of the Wind—reservoir of incomparable strength, glowing like a golden mountain, foremost among the wise, beloved devotee of Shri Rama."
+          },
+          {
+            type: "Doha 59",
+            isDoha: true,
+            deva: "पवनतनय संकट हरन मंगल मूरति रूप ।\nराम लखन सीता सहित हृदय बसहु सुर भूप ॥",
+            hi: "हे संकटमोचन, मंगलमूर्ति पवनपुत्र हनुमान जी! श्रीराम, लक्ष्मण और माता सीता सहित आप मेरे हृदय में सदा निवास कीजिए।",
+            en: "O remover of obstacles, embodiment of auspiciousness—dwell forever in my heart together with Shri Rama, Lakshmana, and Mata Sita."
+          }
+        ],
+        folio: "117–118"
+      },
+      {
+        label: "Doha 60 — Purna Virama (Completion)",
+        art: "diya",
+        heading: "॥ इति श्रीसुन्दरकाण्ड सम्पूर्णम् ॥",
+        summaryHi: "गोस्वामी तुलसीदासकृत श्रीरामचरितमानस का यह पावन पंचम सोपान (सुन्दरकाण्ड) सम्पूर्ण हुआ। अब आप सभी 6 भागों (दोहे 1–60) का आनंद ले सकते हैं।",
+        summaryEn: "Here concludes the auspicious Fifth Sopana—Sundar Kanda—of Goswami Tulsidas's Ramcharitmanas. All 6 batches (Dohas 1–60) are now complete.",
+        verses: [
+          {
+            type: "Mangalacharana",
+            deva: "सियावर रामचन्द्र की जय । पवनसुत हनुमान की जय ।\nउमापति महादेव की जय । बोलो भाई सब संतन की जय ॥",
+            hi: "प्रेम और श्रद्धा से बोलिए—सियावर रामचन्द्र की जय! पवनसुत हनुमान की जय! उमापति महादेव की जय!",
+            en: "With devotion proclaim: Victory to Sita-Rama! Victory to Hanuman! Victory to Lord Shiva!"
+          },
+          {
+            type: "Doha 60",
+            isDoha: true,
+            deva: "ॐ शान्तिः शान्तिः शान्तिः ॥\nइति श्रीमद्रामचरितमानसे पञ्चमः सोपानः सुन्दरकाण्डः समाप्तः ॥",
+            hi: "आधिदैविक, आधिभौतिक और आध्यात्मिक—तीनों तापों की शान्ति हो। सुन्दरकाण्ड सम्पूर्ण।",
+            en: "Om Peace, Peace, Peace. Thus ends Sundar Kanda, the Fifth Sopana of Shri Ramcharitmanas."
+          }
+        ],
+        folio: "119–120"
+      }
+] },
+      chalisa: { title: "हनुमान चालीसा", items: [
+  {
+    label: "दोहा (Opening Doha 1–2)",
+    art: "lotus",
+    heading: "श्रीगुरु चरन सरोज रज",
+    summaryHi: "हनुमान चालीसा का आरम्भ गुरु चरणों की वंदना और श्रीराम के यश-गान से होता है।",
+    summaryEn: "Hanuman Chalisa begins with salutations to the Guru's lotus feet and the pure glory of Shri Rama.",
+    verses: [
+      {
+        type: "Doha",
+        isDoha: true,
+        deva: "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि ।\nबरनउँ रघुबर बिमल जसु जो दायकु फल चारि ॥",
+        hi: "श्रीगुरु महाराज के चरण-कमलों की धूल से अपने मन रूपी दर्पण को पवित्र करके मैं श्रीरघुनाथ जी के निर्मल यश का वर्णन करता हूँ, जो चारों फलों को देने वाला है।",
+        en: "Cleaning the mirror of my mind with the dust of the Guru's lotus feet, I narrate the pure glory of Shri Rama, bestower of the four goals of life."
+      },
+      {
+        type: "Doha",
+        isDoha: true,
+        deva: "बुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार ।\nबल बुधि बिद्या देहु मोहिं हरहु कलेस बिकार ॥",
+        hi: "हे पवनकुमार! अपने शरीर को बुद्धिहीन जानकर मैं आपका स्मरण करता हूँ; मुझे बल, बुद्धि और विद्या दीजिए तथा क्लेश और विकार हर लीजिए।",
+        en: "Knowing myself weak in intellect, O son of the Wind, I invoke you; grant me strength, wisdom, and knowledge, and remove all afflictions."
+      }
+    ],
+    folio: "HC-1"
+  },
+  {
+    label: "चौपाई 1–5 (महावीर विक्रम)",
+    art: "flag",
+    heading: "जय हनुमन्त सन्त हितकारी",
+    summaryHi: "हनुमान जी के दिव्य स्वरूप, कंचन वर्ण, कुंडल, गदा और ज्ञान-गुण के सागर होने की वंदना।",
+    summaryEn: "Salutations to Hanuman's radiant golden form, earrings, mace, and ocean of wisdom and virtues.",
+    verses: [
+      {
+        type: "Chaupai 1–2",
+        deva: "जय हनुमन्त सन्त हितकारी । सुनहु जगदम्ब के उजियारी ॥\nमहाबीर बिक्रम बजरंगी । कुमति निवार सुमति के संगी ॥",
+        hi: "संतों का हित करने वाले हे हनुमान जी! आपकी जय हो। आप महावीर, पराक्रमी और वज्र के समान अंग वाले हैं; कुबुद्धि को दूर करते हैं और सुबुद्धि के संगी हैं।",
+        en: "Victory to Hanuman, benefactor of saints; mighty and invincible, dispeller of folly and companion of wisdom."
+      },
+      {
+        type: "Chaupai 3–5",
+        deva: "कंचन बरन बिराज सुबेसा । कानन कुंडल कुंचित केसा ॥\nहाथ बज्र औ ध्वजा बिराजै । काँधे मूँज जनेऊ साजै ॥",
+        hi: "आपका शरीर सुवर्ण के समान है, कानों में कुंडल और घुँघराले बाल सुशोभित हैं। हाथ में वज्र व ध्वजा और कंधे पर मूँज का जनेऊ शोभायमान है।",
+        en: "Golden-hued in noble attire with earrings and curling locks, bearing thunderbolt and banner with the sacred thread across your shoulder."
+      }
+    ],
+    folio: "HC-2"
+  },
+  {
+    label: "चौपाई 6–15 (रामदूत एवं लंका)",
+    art: "ocean",
+    heading: "संकट मोचन रामदूत अतुलित बल धामा",
+    summaryHi: "अंजनीपुत्र, महाबल, रामकाज के लिए तत्पर और लंका में माता सीता की खोज करने वाले हनुमान जी की महिमा।",
+    summaryEn: "Celebrating Anjani's son, tireless messenger of Shri Rama, who crossed the sea and found Mata Sita in Lanka.",
+    verses: [
+      {
+        type: "Chaupai 6–10",
+        deva: "संकर सुवन केसरीनन्दन । तेज प्रताप महा जग बन्दन ॥\nबिद्यावान गुनी अति चातुर । राम काज करिबे को आतुर ॥",
+        hi: "आप शंकर के अवतार और केसरीनन्दन हैं; आपका तेज व प्रताप जगत में वंदनीय है। आप विद्यावान, गुणी और श्रीराम का कार्य करने को सदैव आतुर रहते हैं।",
+        en: "Embodiment of Shiva and son of Kesari, radiant and revered across the worlds, wise and eager to fulfill Shri Rama's mission."
+      },
+      {
+        type: "Chaupai 11–15",
+        deva: "प्रभु चरित्र सुनिबे को रसिया । राम लखन सीता मन बसिया ॥\nसूक्ष्म रूप धरि सियहि दिखावा । बिकट रूप धरि लंक जरावा ॥",
+        hi: "आप प्रभु चरित्र सुनने के रसिक हैं और आपके हृदय में राम, लक्ष्मण व सीता बसते हैं। सूक्ष्म रूप में सीता जी को दर्शन दिए और विकट रूप में लंका जलाई।",
+        en: "Delighting in Shri Rama's story with Sita and Lakshmana in your heart, you appeared subtly to Sita and burned Lanka in majesty."
+      }
+    ],
+    folio: "HC-3"
+  },
+  {
+    label: "चौपाई 16–25 (संजीवनी एवं भ्रातृत्व)",
+    art: "mountain",
+    heading: "लाय सजीवन लखन जियाये",
+    summaryHi: "लक्ष्मण जी के लिए संजीवनी बूटी लाने, श्रीराम के आलिंगन और भरत तुल्य प्रिय होने का वर्णन।",
+    summaryEn: "Bringing Sanjeevani to revive Lakshmana, embraced by Shri Rama as dear as Bharata.",
+    verses: [
+      {
+        type: "Chaupai 16–20",
+        deva: "भीम रूप धरि असुर सँहारे । रामचन्द्र के काज सँवारे ॥\nलाय सजीवन लखन जियाये । श्रीरघुबीर हरषि उर लाये ॥",
+        hi: "भीषण रूप धरकर आपने असुरों का संहार किया और श्रीराम के कार्य सँवारे। संजीवनी लाकर लक्ष्मण जी को जीवित किया, जिससे श्रीराम ने हर्षित होकर आपको हृदय से लगाया।",
+        en: "Destroying demons and bringing Sanjeevani to revive Lakshmana, Shri Rama embraced you joyfully."
+      },
+      {
+        type: "Chaupai 21–25",
+        deva: "रघुपति कीन्ही बहुत बड़ाई । तुम मम प्रिय भरतहि सम भाई ॥\nसहस बदन तुम्हरो जस गावैं । अस कहि श्रीपति कण्ठ लगावैं ॥",
+        hi: "श्रीराम ने आपकी बहुत प्रशंसा की और कहा कि तुम मुझे भरत के समान प्रिय हो। सहस्र मुख वाले शेष जी भी आपका यश गाते हैं।",
+        en: "Shri Rama praised you as dear as Bharata, while even thousand-hooded Shesha sings your fame."
+      }
+    ],
+    folio: "HC-4"
+  },
+  {
+    label: "चौपाई 26–35 (अष्टसिद्धि एवं नवनिधि)",
+    art: "gem",
+    heading: "अष्ट सिद्धि नव निधि के दाता",
+    summaryHi: "हनुमान जी की कृपा से अष्ट सिद्धि, नव निधि, राम-रसायन और समस्त संकटों से मुक्ति प्राप्त होती है।",
+    summaryEn: "Bestower of the eight siddhis, nine nidhis, the elixir of devotion, and freedom from every fear.",
+    verses: [
+      {
+        type: "Chaupai 26–30",
+        deva: "सनकादिक ब्रह्मादि मुनीसा । नारद सारद सहित अहीसा ॥\nअष्ट सिद्धि नव निधि के दाता । अस बर दीन जानकी माता ॥",
+        hi: "सनकादि, ब्रह्मा, नारद, शारदा और शेष जी आपका गुणगान करते हैं। माता सीता ने आपको अष्ट सिद्धि और नव निधि देने का वरदान दिया है।",
+        en: "Sages and gods extol you; Mata Sita blessed you to bestow the eight siddhis and nine nidhis."
+      },
+      {
+        type: "Chaupai 31–35",
+        deva: "राम रसायन तुम्हरे पासा । सदा रहो रघुपति के दासा ॥\nतुम्हरे भजन राम को पावै । जनम-जनम के दुख बिसरावै ॥",
+        hi: "आपके पास राम-रसायन है और आप सदा रघुपति के दास हैं। आपके भजन से श्रीराम की प्राप्ति होती है और जन्म-जन्मांतर के दुःख मिटते हैं।",
+        en: "Holding the elixir of Shri Rama's devotion, chanting your name leads to Shri Rama and erases lifetimes of sorrow."
+      }
+    ],
+    folio: "HC-5"
+  },
+  {
+    label: "चौपाई 36–40 व दोहा (समापन)",
+    art: "diya",
+    heading: "संकट कटै मिटै सब पीरा",
+    summaryHi: "हनुमान चालीसा के पाठ से सभी कष्ट दूर होते हैं और अंतिम दोहे में प्रभु श्रीराम, लक्ष्मण व सीता सहित हृदय में निवास की प्रार्थना है।",
+    summaryEn: "Reciting the Chalisa removes all pain, culminating in the closing Doha invoking Shri Rama, Lakshmana, and Sita in the heart.",
+    verses: [
+      {
+        type: "Chaupai 36–40",
+        deva: "संकट कटै मिटै सब पीरा । जो सुमिरै हनुमत बलबीरा ॥\nजय जय जय हनुमान गोसाईं । कृपा करहु गुरुदेव की नाईं ॥",
+        hi: "जो बलवीर हनुमान जी का स्मरण करता है, उसके सब संकट कट जाते हैं और पीड़ा मिट जाती है। हे हनुमान गोसाईं! गुरुदेव के समान कृपा कीजिए।",
+        en: "All trials vanish for one who remembers valiant Hanuman; O Lord Hanuman, grace us like a guiding Guru."
+      },
+      {
+        type: "Closing Doha",
+        isDoha: true,
+        deva: "पवन तनय संकट हरन मंगल मूरति रूप ।\nराम लखन सीता सहित हृदय बसहु सुर भूप ॥",
+        hi: "हे संकटमोचन, मंगलमूर्ति पवनपुत्र हनुमान जी! श्रीराम, लक्ष्मण और माता सीता सहित आप मेरे हृदय में सदा निवास कीजिए।",
+        en: "O remover of obstacles, embodiment of auspiciousness—dwell forever in my heart with Shri Rama, Lakshmana, and Mata Sita."
+      }
+    ],
+    folio: "HC-6"
+  }
+] },
+      bajrang: { title: "बजरंग बाण", items: [
+  {
+    label: "दोहा (Opening Doha)",
+    art: "mace",
+    heading: "निस्चय प्रेम प्रतीति ते",
+    summaryHi: "बजरंग बाण का आरम्भ दृढ़ विश्वास और प्रेम के साथ हनुमान जी के आवाहन से होता है।",
+    summaryEn: "Bajrang Baan opens with firm faith and devotion, invoking Shri Hanuman.",
+    verses: [
+      {
+        type: "Doha",
+        isDoha: true,
+        deva: "निस्चय प्रेम प्रतीति ते बिनय करैं सनमान ।\nतेहि के कारज सकल सुभ सिद्ध करैं हनुमान ॥",
+        hi: "जो भक्त निश्चय, प्रेम और विश्वास के साथ सम्मानपूर्वक विनय करते हैं, हनुमान जी उनके सब शुभ कार्य सिद्ध करते हैं।",
+        en: "For those who pray with unwavering love, faith, and reverence, Hanuman fulfills every auspicious endeavor."
+      }
+    ],
+    folio: "BB-1"
+  },
+  {
+    label: "पद 1–2 (बजरंग बाण आरंभ)",
+    art: "bow",
+    heading: "जय हनुमती अनन्त बलशाली",
+    summaryHi: "अंजनीपुत्र, महावीर और कपीश के रूप में बजरंग बाण का तेजस्वी आह्वान।",
+    summaryEn: "Fierce, protective invocation of Anjani's son, dispeller of fear and illusion.",
+    verses: [
+      {
+        type: "Verse 1",
+        deva: "कपि अनूप बल रूप निधाना । कहत न बनइ जो गुन गन गाना ॥\nसकल लोक महँ जासु बड़ाई । सो बजरंग बाण अब आई ॥",
+        hi: "बल और रूप के निधान, अनुपम कपिराज हनुमान जी की महिमा अपार है; सब लोकों में जिनकी बड़ाई है, उनका बजरंग बाण प्रकट हो।",
+        en: "Unmatched in strength and grace, whose fame fills all worlds—let the Bajrang Baan now shine forth."
+      },
+      {
+        type: "Verse 2",
+        deva: "भूत प्रेत पिसाच निसाचर । अगिन बेताल काल मारी मर ॥\nनिपट निरंकुस सबल भुजाला । आउ बेगि हरहु सकल जंजाला ॥",
+        hi: "भूत, प्रेत, पिशाच, निशाचर, अग्नि, बेताल और काल के भय को हरने वाले हे महाबलशाली! शीघ्र आकर सब बाधाएँ दूर कीजिए।",
+        en: "Swiftly dispel all dark fears, illusions, and afflictions with your invincible might."
+      }
+    ],
+    folio: "BB-2"
+  },
+  {
+    label: "पद 3–4 (रक्षा एवं विजय)",
+    art: "flag",
+    heading: "राम दुहाई फेरि न जाई",
+    summaryHi: "प्रभु श्रीराम की दुहाई देकर भक्त की रक्षा, आरोग्य और विजय की कामना।",
+    summaryEn: "Invoking Shri Rama's sacred pledge for protection, courage, and victory.",
+    verses: [
+      {
+        type: "Verse 3",
+        deva: "सीता राम दुहाई जो लावै । तासु काज बिनु बिलंब नसावै ॥\nरिपु समूह सब छिन महँ मारै । भक्त जनन्ह के संकट टारै ॥",
+        hi: "जो सीताराम की दुहाई देता है, उसके कार्य बिना विलम्ब सिद्ध होते हैं और भक्तों के सब संकट टल जाते हैं।",
+        en: "Whoever calls upon Sita-Rama sees obstacles dissolve swiftly and devotees shielded from harm."
+      },
+      {
+        type: "Verse 4",
+        deva: "ओम् हं हनुमते रुद्रात्मकाय । हुं फट् स्वाहा कहि गुण गाय ॥\nसदा सुखी आनंद भरि पूरे । तुलसीदास प्रभु चरन हजूरे ॥",
+        hi: "रुद्रात्मक हनुमान जी के मंत्र-स्मरण से भक्त सदा सुखी और आनंदपूर्ण रहते हैं।",
+        en: "Through sacred remembrance of Rudra-incarnate Hanuman, abiding peace and strength fill the heart."
+      }
+    ],
+    folio: "BB-3"
+  },
+  {
+    label: "समापन दोहा (Closing Doha)",
+    art: "diya",
+    heading: "यह बजरंग बाण जेहि मारै",
+    summaryHi: "बजरंग बाण के पाठ से भय, भ्रम और शत्रुता का शमन होकर शांति स्थापित होती है।",
+    summaryEn: "Closing prayer of Bajrang Baan for clarity, fearlessness, and peace.",
+    verses: [
+      {
+        type: "Closing Doha",
+        isDoha: true,
+        deva: "यह बजरंग बाण जेहि मारै । ताहि कहहु को फिरि संहारै ॥\nसपनेहुँ रोग न ताहि सतावै । राम कृपा सो पद सुख पावै ॥",
+        hi: "जिसके हित में यह बजरंग बाण चलता है, उसका कोई अमंगल नहीं कर सकता और श्रीराम की कृपा से वह परम सुख पाता है।",
+        en: "Protected by this invocation and Shri Rama's grace, no harm can linger and lasting peace prevails."
+      }
+    ],
+    folio: "BB-4"
+  }
+] }
+    };
+
+    let currentBook = "sundar";
+    let currentIdx = 0;
+    let singleView = false;
+    let autoAdvance = true;
+    let audioCtx = null;
+    let droneGain = null;
+    let isSpeaking = false;
+    let isPaused = false;
+    let wordTimer = null;
+
+    const appShell = document.getElementById("appShell");
+    const bookFrame = document.getElementById("bookFrame");
+    const leftPage = document.getElementById("leftPage");
+    const rightPage = document.getElementById("rightPage");
+    const spreadSelect = document.getElementById("spreadSelect");
+    const batchTabsEl = document.getElementById("batchTabs");
+    const scriptureTabs = Array.from(document.querySelectorAll(".scripture-tab"));
+    const pageIndicator = document.getElementById("pageIndicator");
+    const progressFill = document.getElementById("progressFill");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const viewModeBtn = document.getElementById("viewModeBtn");
+    const autoAdvanceBtn = document.getElementById("autoAdvanceBtn");
+    const chantBtn = document.getElementById("chantBtn");
+    const printBtn = document.getElementById("printBtn");
+    const audioLangSelect = document.getElementById("audioLangSelect");
+    const audioRateSelect = document.getElementById("audioRateSelect");
+    const readPageBtn = document.getElementById("readPageBtn");
+    const pauseAudioBtn = document.getElementById("pauseAudioBtn");
+    const stopAudioBtn = document.getElementById("stopAudioBtn");
+    const audioStatus = document.getElementById("audioStatus");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function wrapWords(text) {
+      return text.split("\n").map(line =>
+        line.split(/\s+/).filter(Boolean).map(w => `<span class="word">${escapeHtml(w)}</span>`).join(" ")
+      ).join("<br/>");
+    }
+
+    function buildBatchTabs() {
+      const items = BOOKS[currentBook].items;
+      if (currentBook !== "sundar") {
+        batchTabsEl.innerHTML = "";
+        return;
+      }
+      const parts = [
+        "Part 1 (1–10)", "Part 2 (11–20)", "Part 3 (21–30)",
+        "Part 4 (31–40)", "Part 5 (41–50)", "Part 6 (51–60)"
+      ];
+      batchTabsEl.innerHTML = parts.map((label, i) =>
+        `<button class="batch-tab" data-start="${i * 10}" type="button">${label}</button>`
+      ).join("");
+      batchTabsEl.querySelectorAll(".batch-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const start = Number(tab.getAttribute("data-start"));
+          const dir = start >= currentIdx ? "next" : "prev";
+          currentIdx = Math.min(start, items.length - 1);
+          renderPage(dir);
+        });
+      });
+    }
+
+    function syncBatchTabActive() {
+      if (currentBook !== "sundar") return;
+      const activePart = Math.floor(currentIdx / 10);
+      batchTabsEl.querySelectorAll(".batch-tab").forEach((tab, i) => {
+        tab.classList.toggle("active", i === activePart);
+      });
+    }
+
+    function populateSelect() {
+      const items = BOOKS[currentBook].items;
+      spreadSelect.innerHTML = items.map((d, i) => `<option value="${i}">${escapeHtml(d.label)}</option>`).join("");
+    }
+
+    function renderPage(dir, keepAudio = false) {
+      if (!keepAudio) stopSpeech();
+      if (dir === "next") {
+        bookFrame.classList.remove("flipping-prev");
+        bookFrame.classList.add("flipping-next");
+        setTimeout(() => bookFrame.classList.remove("flipping-next"), 280);
+      } else if (dir === "prev") {
+        bookFrame.classList.remove("flipping-next");
+        bookFrame.classList.add("flipping-prev");
+        setTimeout(() => bookFrame.classList.remove("flipping-prev"), 280);
+      }
+
+      const book = BOOKS[currentBook];
+      const d = book.items[currentIdx];
+      const partTag = currentBook === "sundar" ? `Part ${Math.floor(currentIdx / 10) + 1}` : book.title;
+
+      leftPage.innerHTML = `
+        <div class="page-border">
+          <div class="page-tag">${escapeHtml(book.title)} &bull; ${escapeHtml(partTag)}</div>
+          <h2 class="page-heading">${escapeHtml(d.heading)}</h2>
+          <div class="art-wrap">${ART[d.art] || ART.lotus}</div>
+          <p class="prose-hindi">${escapeHtml(d.summaryHi)}</p>
+          <p class="prose-note">${escapeHtml(d.summaryEn)}</p>
+          <div class="page-footer">
+            <span>${currentIdx + 1} / ${book.items.length}</span>
+            <span>${escapeHtml(d.folio)}</span>
+          </div>
+        </div>
+      `;
+
+      rightPage.innerHTML = `
+        <div class="page-border">
+          <div class="page-tag">पाठ व अर्थ</div>
+          ${d.verses.map(v => `
+            <div class="verse-block ${v.isDoha ? "doha-block" : ""}">
+              <div class="verse-type">${escapeHtml(v.type)}</div>
+              <div class="devanagari">${wrapWords(v.deva)}</div>
+              <div class="hindi-meaning"><strong>हिन्दी अर्थ:</strong> ${escapeHtml(v.hi)}</div>
+              <div class="meaning"><span class="meaning-label">English:</span>${escapeHtml(v.en)}</div>
+            </div>
+          `).join("")}
+          <div class="page-footer">
+            <span>Created by Anuj Sharma</span>
+            <span>${escapeHtml(d.folio)}</span>
+          </div>
+        </div>
+      `;
+
+      spreadSelect.value = String(currentIdx);
+      syncBatchTabActive();
+      pageIndicator.textContent = `${book.title} ${currentIdx + 1} / ${book.items.length}`;
+      progressFill.style.width = `${((currentIdx + 1) / book.items.length) * 100}%`;
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === book.items.length - 1;
+    }
+
+    function clearWordHighlights() {
+      document.querySelectorAll(".word.active-word").forEach(el => el.classList.remove("active-word"));
+      if (wordTimer) { clearInterval(wordTimer); wordTimer = null; }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearWordHighlights();
+      isSpeaking = false;
+      isPaused = false;
+      readPageBtn.innerHTML = "&#9654; शुरू करें";
+      pauseAudioBtn.disabled = true;
+      pauseAudioBtn.innerHTML = "&#10074;&#10074; Pause";
+      stopAudioBtn.disabled = true;
+      audioStatus.textContent = "तैयार";
+    }
+
+    function buildSpeechText(d, lang) {
+      const parts = [];
+      if (lang === "sa-IN") {
+        d.verses.forEach(v => parts.push(v.deva.replace(/\n/g, " ")));
+      } else if (lang === "hi-IN") {
+        d.verses.forEach(v => {
+          parts.push(v.deva.replace(/\n/g, " "));
+          parts.push("अर्थ: " + v.hi);
+        });
+      } else {
+        parts.push(d.summaryEn);
+        d.verses.forEach(v => parts.push(v.en));
+      }
+      return parts.join(". ");
+    }
+
+    function pickBestVoice(targetLang) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const exact = voices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase());
+      if (exact) return exact;
+      if (targetLang === "sa-IN") return voices.find(v => v.lang.toLowerCase().startsWith("hi")) || null;
+      const prefix = targetLang.split("-")[0].toLowerCase();
+      return voices.find(v => v.lang.toLowerCase().startsWith(prefix)) || null;
+    }
+
+    function startWordHighlighter(rate, totalDurationMs) {
+      clearWordHighlights();
+      const words = Array.from(rightPage.querySelectorAll(".word"));
+      if (!words.length) return;
+      let idx = 0;
+      const msPerWord = totalDurationMs
+        ? Math.max(140, Math.round(totalDurationMs / words.length))
+        : Math.max(170, Math.round(430 / (rate || 0.95)));
+      words[0].classList.add("active-word");
+      wordTimer = setInterval(() => {
+        if (isPaused || !isSpeaking) return;
+        words[idx].classList.remove("active-word");
+        idx++;
+        if (idx >= words.length) {
+          clearInterval(wordTimer);
+          wordTimer = null;
+          return;
+        }
+        words[idx].classList.add("active-word");
+      }, msPerWord);
+    }
+
+    function readCurrentPage(continuing = false) {
+      if (!("speechSynthesis" in window)) {
+        audioStatus.textContent = "Speech समर्थित नहीं";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      clearWordHighlights();
+
+      const book = BOOKS[currentBook];
+      const d = book.items[currentIdx];
+      const lang = audioLangSelect.value;
+      const rate = Number(audioRateSelect.value) || 0.95;
+      const text = buildSpeechText(d, lang);
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "sa-IN" ? "hi-IN" : lang;
+      utter.rate = rate;
+      const voice = pickBestVoice(lang);
+      if (voice) utter.voice = voice;
+
+      const wordCount = Math.max(8, text.split(/\s+/).length);
+      const estimatedDurationMs = (wordCount / (2.5 * rate)) * 1000;
+
+      isSpeaking = true;
+      isPaused = false;
+      readPageBtn.innerHTML = "&#9654; चल रहा है...";
+      pauseAudioBtn.disabled = false;
+      stopAudioBtn.disabled = false;
+      audioStatus.textContent = `${book.title} ${currentIdx + 1} (${rate}x)`;
+
+      utter.onstart = () => {
+        startWordHighlighter(rate, estimatedDurationMs);
+      };
+
+      utter.onboundary = (event) => {
+        if (event.name !== "word") return;
+        const words = Array.from(rightPage.querySelectorAll(".word"));
+        if (!words.length) return;
+        clearWordHighlights();
+        const ratio = Math.min(0.99, (event.charIndex || 0) / Math.max(1, text.length));
+        const target = Math.min(words.length - 1, Math.floor(ratio * words.length));
+        words[target].classList.add("active-word");
+      };
+
+      utter.onend = () => {
+        clearWordHighlights();
+        if (!isSpeaking) return;
+        if (autoAdvance && currentIdx < book.items.length - 1) {
+          currentIdx++;
+          renderPage("next", true);
+          setTimeout(() => readCurrentPage(true), 450);
+        } else {
+          stopSpeech();
+        }
+      };
+
+      utter.onerror = () => {
+        if (!continuing) stopSpeech();
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleDrone() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioCtx = new AudioContext();
+        droneGain = audioCtx.createGain();
+        droneGain.gain.value = 0.0001;
+        droneGain.connect(audioCtx.destination);
+        [130.81, 196.0, 261.63].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.value = freq;
+          g.gain.value = idx === 0 ? 0.5 : 0.2;
+          osc.connect(g);
+          g.connect(droneGain);
+          osc.start();
+        });
+      }
+      const isOn = chantBtn.classList.toggle("active");
+      const now = audioCtx.currentTime;
+      if (isOn) {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        droneGain.gain.setTargetAtTime(0.06, now, 0.25);
+        chantBtn.textContent = "Drone: On";
+      } else {
+        droneGain.gain.setTargetAtTime(0.0001, now, 0.2);
+        chantBtn.textContent = "Drone: Off";
+      }
+    }
+
+    scriptureTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentBook = tab.getAttribute("data-book");
+        currentIdx = 0;
+        scriptureTabs.forEach(t => t.classList.toggle("active", t === tab));
+        buildBatchTabs();
+        populateSelect();
+        renderPage("next");
+      });
+    });
+
+    readPageBtn.addEventListener("click", () => readCurrentPage(false));
+    pauseAudioBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window) || !isSpeaking) return;
+      if (!isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        pauseAudioBtn.innerHTML = "&#9654; Resume";
+        audioStatus.textContent = "Paused";
+      } else {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        pauseAudioBtn.innerHTML = "&#10074;&#10074; Pause";
+        audioStatus.textContent = "चल रहा है...";
+      }
+    });
+    stopAudioBtn.addEventListener("click", stopSpeech);
+    prevBtn.addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; renderPage("prev"); } });
+    nextBtn.addEventListener("click", () => { if (currentIdx < BOOKS[currentBook].items.length - 1) { currentIdx++; renderPage("next"); } });
+    spreadSelect.addEventListener("change", (e) => {
+      const next = Number(e.target.value);
+      const dir = next >= currentIdx ? "next" : "prev";
+      currentIdx = next;
+      renderPage(dir);
+    });
+    viewModeBtn.addEventListener("click", () => {
+      singleView = !singleView;
+      appShell.classList.toggle("single-mode", singleView);
+      viewModeBtn.textContent = singleView ? "View: Single" : "View: Spread";
+    });
+    autoAdvanceBtn.addEventListener("click", () => {
+      autoAdvance = !autoAdvance;
+      autoAdvanceBtn.classList.toggle("active", autoAdvance);
+      autoAdvanceBtn.textContent = autoAdvance ? "Auto-Advance: On" : "Auto-Advance: Off";
+    });
+    chantBtn.addEventListener("click", toggleDrone);
+    printBtn.addEventListener("click", () => window.print());
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextBtn.click();
+      if (e.key === "ArrowLeft") prevBtn.click();
+    });
+    let touchStartX = 0;
+    bookFrame.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    bookFrame.addEventListener("touchend", (e) => {
+      const delta = e.changedTouches[0].clientX - touchStartX;
+      if (delta < -50) nextBtn.click();
+      if (delta > 50) prevBtn.click();
+    }, { passive: true });
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    buildBatchTabs();
+    populateSelect();
+    renderPage();
+  </script>
+</body>
+</html>
