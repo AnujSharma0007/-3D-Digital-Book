@@ -2203,7 +2203,10 @@
       if (wordTimer) { clearInterval(wordTimer); wordTimer = null; }
     }
 
+    let speechQueueToken = 0;
+
     function stopSpeech() {
+      speechQueueToken++;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       clearWordHighlights();
       isSpeaking = false;
@@ -2213,22 +2216,6 @@
       pauseAudioBtn.innerHTML = "&#10074;&#10074; Pause";
       stopAudioBtn.disabled = true;
       audioStatus.textContent = "तैयार";
-    }
-
-    function buildSpeechText(d, lang) {
-      const parts = [];
-      if (lang === "sa-IN") {
-        d.verses.forEach(v => parts.push(v.deva.replace(/\n/g, " ")));
-      } else if (lang === "hi-IN") {
-        d.verses.forEach(v => {
-          parts.push(v.deva.replace(/\n/g, " "));
-          parts.push("अर्थ: " + v.hi);
-        });
-      } else {
-        parts.push(d.summaryEn);
-        d.verses.forEach(v => parts.push(v.en));
-      }
-      return parts.join(". ");
     }
 
     function pickBestVoice(targetLang) {
@@ -2241,17 +2228,24 @@
       return voices.find(v => v.lang.toLowerCase().startsWith(prefix)) || null;
     }
 
-    function startWordHighlighter(rate, totalDurationMs) {
+    function highlightWordsInList(words, text, rate, token) {
       clearWordHighlights();
-      const words = Array.from(rightPage.querySelectorAll(".word"));
-      if (!words.length) return;
+      if (!words || !words.length) return;
+      const totalChars = Math.max(1, text.replace(/\s+/g, "").length);
+      // Calibrated ms per character based on speech rate (average Hindi/English TTS)
+      const msPerChar = 82 / Math.max(0.5, rate || 0.95);
+      const totalMs = Math.max(800, totalChars * msPerChar);
+      const msPerWord = Math.max(110, Math.round(totalMs / words.length));
+
       let idx = 0;
-      const msPerWord = totalDurationMs
-        ? Math.max(140, Math.round(totalDurationMs / words.length))
-        : Math.max(170, Math.round(430 / (rate || 0.95)));
       words[0].classList.add("active-word");
+      words[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
       wordTimer = setInterval(() => {
-        if (isPaused || !isSpeaking) return;
+        if (token !== speechQueueToken || !isSpeaking) {
+          clearWordHighlights();
+          return;
+        }
+        if (isPaused) return;
         words[idx].classList.remove("active-word");
         idx++;
         if (idx >= words.length) {
@@ -2268,6 +2262,8 @@
         audioStatus.textContent = "Speech समर्थित नहीं";
         return;
       }
+      speechQueueToken++;
+      const myToken = speechQueueToken;
       window.speechSynthesis.cancel();
       clearWordHighlights();
 
@@ -2275,15 +2271,32 @@
       const d = book.items[currentIdx];
       const lang = audioLangSelect.value;
       const rate = Number(audioRateSelect.value) || 0.95;
-      const text = buildSpeechText(d, lang);
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang === "sa-IN" ? "hi-IN" : lang;
-      utter.rate = rate;
       const voice = pickBestVoice(lang);
-      if (voice) utter.voice = voice;
 
-      const wordCount = Math.max(8, text.split(/\s+/).length);
-      const estimatedDurationMs = (wordCount / (2.5 * rate)) * 1000;
+      // Build queue of segments tied directly to each verse block's word spans
+      const verseBlocks = Array.from(rightPage.querySelectorAll(".verse-block"));
+      const segments = [];
+
+      if (lang === "sa-IN") {
+        d.verses.forEach((v, i) => {
+          const words = verseBlocks[i] ? Array.from(verseBlocks[i].querySelectorAll(".word")) : [];
+          segments.push({ text: v.deva.replace(/\n/g, " "), words: words, highlight: true });
+        });
+      } else if (lang === "hi-IN") {
+        d.verses.forEach((v, i) => {
+          const words = verseBlocks[i] ? Array.from(verseBlocks[i].querySelectorAll(".word")) : [];
+          segments.push({ text: v.deva.replace(/\n/g, " "), words: words, highlight: true });
+          if (v.hi) {
+            segments.push({ text: "अर्थ: " + v.hi, words: [], highlight: false });
+          }
+        });
+      } else {
+        if (d.summaryEn) segments.push({ text: d.summaryEn, words: [], highlight: false });
+        d.verses.forEach((v, i) => {
+          const words = verseBlocks[i] ? Array.from(verseBlocks[i].querySelectorAll(".word")) : [];
+          segments.push({ text: v.en || "", words: words, highlight: true });
+        });
+      }
 
       isSpeaking = true;
       isPaused = false;
@@ -2292,37 +2305,67 @@
       stopAudioBtn.disabled = false;
       audioStatus.textContent = `${book.title} ${currentIdx + 1} (${rate}x)`;
 
-      utter.onstart = () => {
-        startWordHighlighter(rate, estimatedDurationMs);
-      };
-
-      utter.onboundary = (event) => {
-        if (event.name !== "word") return;
-        const words = Array.from(rightPage.querySelectorAll(".word"));
-        if (!words.length) return;
-        clearWordHighlights();
-        const ratio = Math.min(0.99, (event.charIndex || 0) / Math.max(1, text.length));
-        const target = Math.min(words.length - 1, Math.floor(ratio * words.length));
-        words[target].classList.add("active-word");
-      };
-
-      utter.onend = () => {
-        clearWordHighlights();
-        if (!isSpeaking) return;
-        if (autoAdvance && currentIdx < book.items.length - 1) {
-          currentIdx++;
-          renderPage("next", true);
-          setTimeout(() => readCurrentPage(true), 450);
-        } else {
-          stopSpeech();
+      let segIdx = 0;
+      function speakNextSegment() {
+        if (myToken !== speechQueueToken || !isSpeaking) return;
+        if (segIdx >= segments.length) {
+          clearWordHighlights();
+          if (autoAdvance && currentIdx < book.items.length - 1) {
+            currentIdx++;
+            renderPage("next", true);
+            setTimeout(() => readCurrentPage(true), 450);
+          } else {
+            stopSpeech();
+          }
+          return;
         }
-      };
 
-      utter.onerror = () => {
-        if (!continuing) stopSpeech();
-      };
+        const seg = segments[segIdx++];
+        if (!seg.text.trim()) {
+          speakNextSegment();
+          return;
+        }
 
-      window.speechSynthesis.speak(utter);
+        const utter = new SpeechSynthesisUtterance(seg.text);
+        utter.lang = lang === "sa-IN" ? "hi-IN" : lang;
+        utter.rate = rate;
+        if (voice) utter.voice = voice;
+
+        utter.onstart = () => {
+          if (myToken !== speechQueueToken) return;
+          clearWordHighlights();
+          if (seg.highlight && seg.words.length) {
+            highlightWordsInList(seg.words, seg.text, rate, myToken);
+          }
+        };
+
+        utter.onboundary = (event) => {
+          if (myToken !== speechQueueToken) return;
+          if (!seg.highlight || !seg.words.length) return;
+          if (event.name && event.name !== "word") return;
+          if (wordTimer) { clearInterval(wordTimer); wordTimer = null; }
+          seg.words.forEach(w => w.classList.remove("active-word"));
+          const ratio = Math.min(0.999, (event.charIndex || 0) / Math.max(1, seg.text.length));
+          const target = Math.min(seg.words.length - 1, Math.floor(ratio * seg.words.length));
+          seg.words[target].classList.add("active-word");
+        };
+
+        utter.onend = () => {
+          if (myToken !== speechQueueToken) return;
+          clearWordHighlights();
+          speakNextSegment();
+        };
+
+        utter.onerror = () => {
+          if (myToken !== speechQueueToken) return;
+          clearWordHighlights();
+          speakNextSegment();
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNextSegment();
     }
 
     function toggleDrone() {
